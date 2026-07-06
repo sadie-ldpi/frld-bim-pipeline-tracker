@@ -1,0 +1,51 @@
+import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import type { Project } from "../../types";
+import { countBy, sumBy } from "../../lib/aggregate";
+import { AXIS_STYLE, CHART_COLORS } from "./colors";
+import { ChartCard } from "./ChartCard";
+import { formatNumber, formatUsd, formatUsdFull } from "../../lib/format";
+
+function shortModalityLabel(label: string): string {
+  const match = label.match(/^Modality [A-C]/);
+  return match ? match[0] : label;
+}
+
+export function ModalityCountChart({ projects }: { projects: Project[] }) {
+  const data = countBy(projects, (p) => shortModalityLabel(p.access_modality_label));
+
+  return (
+    <ChartCard title="Funding requests by access modality" description="Count of requests per modality (A/B/C)">
+      <ResponsiveContainer width="100%" height="100%">
+        <BarChart data={data} margin={{ top: 8, right: 16, left: 0, bottom: 8 }}>
+          <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+          <XAxis dataKey="name" tick={AXIS_STYLE} />
+          <YAxis tick={AXIS_STYLE} allowDecimals={false} />
+          <Tooltip formatter={(v) => formatNumber(Number(v))} />
+          <Bar dataKey="value" fill={CHART_COLORS[1]} radius={[4, 4, 0, 0]} name="Requests" />
+        </BarChart>
+      </ResponsiveContainer>
+    </ChartCard>
+  );
+}
+
+export function ModalityBudgetChart({ projects }: { projects: Project[] }) {
+  const data = sumBy(
+    projects,
+    (p) => shortModalityLabel(p.access_modality_label),
+    (p) => p.project_budget_usd,
+  );
+
+  return (
+    <ChartCard title="Requested budget by access modality" description="Total requested budget (USD) per modality">
+      <ResponsiveContainer width="100%" height="100%">
+        <BarChart data={data} margin={{ top: 8, right: 16, left: 0, bottom: 8 }}>
+          <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+          <XAxis dataKey="name" tick={AXIS_STYLE} />
+          <YAxis tick={AXIS_STYLE} tickFormatter={(v: number) => formatUsd(v)} />
+          <Tooltip formatter={(v) => formatUsdFull(Number(v))} />
+          <Bar dataKey="value" fill={CHART_COLORS[2]} radius={[4, 4, 0, 0]} name="Requested budget" />
+        </BarChart>
+      </ResponsiveContainer>
+    </ChartCard>
+  );
+}

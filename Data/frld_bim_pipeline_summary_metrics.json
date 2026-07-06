@@ -1,0 +1,94 @@
+{
+  "source_report_metrics": {
+    "funding_requests_received": 198,
+    "formal_bim_pipeline_requests": 176,
+    "non_compliant_or_pending_requests": 22,
+    "reported_total_requested_budget_approx_usd": 2800000000,
+    "reported_average_request_size_approx_usd": 15900000,
+    "reported_average_duration_years": 4.1,
+    "reported_budget_range_usd": [
+      5000000,
+      20000000
+    ],
+    "reported_duration_range_years": [
+      1.5,
+      8.0
+    ],
+    "reported_region_counts": {
+      "Africa": 81,
+      "Asia-Pacific": 49,
+      "Latin America and the Caribbean": 42,
+      "Eastern Europe": 4
+    },
+    "reported_country_count": 119,
+    "reported_access_modality_counts": {
+      "A": 26,
+      "B": 6,
+      "C": 144
+    }
+  },
+  "extracted_table_metrics": {
+    "row_count": 176,
+    "pending_annex_ii_row_count": 22,
+    "project_number_min": 1,
+    "project_number_max": 176,
+    "total_requested_budget_usd": 2796900411,
+    "average_requested_budget_usd": 15891479.61,
+    "minimum_requested_budget_usd": 5000000,
+    "maximum_requested_budget_usd": 20000000,
+    "average_implementation_time_frame_years": 4.07,
+    "minimum_implementation_time_frame_years": 1.5,
+    "maximum_implementation_time_frame_years": 8.0,
+    "unique_countries_clean_count": 118,
+    "unique_country_labels_source_spelling_count": 119,
+    "country_project_rows": 197,
+    "stage_counts_from_annex_i_table": {
+      "Met tier 1": 4,
+      "Conformity and technical review": 19,
+      "Review feedback sent to country": 24,
+      "Completeness check and eligibility screening": 129
+    },
+    "region_counts": {
+      "Africa": 81,
+      "Latin America and the Caribbean": 42,
+      "Asia-Pacific": 49,
+      "Eastern Europe": 4
+    },
+    "budget_by_region_usd": {
+      "Africa": 1379834474,
+      "Latin America and the Caribbean": 611624675,
+      "Asia-Pacific": 751099009,
+      "Eastern Europe": 54342253
+    },
+    "access_modality_counts": {
+      "C": 144,
+      "A": 26,
+      "B": 6
+    },
+    "access_entity_scope_counts_inferred": {
+      "National": 51,
+      "International": 102,
+      "MDB/RDB": 9,
+      "Regional": 14
+    },
+    "country_group_counts_current_un_strict": {
+      "Non-SIDS/LDC": 70,
+      "LDC": 61,
+      "SIDS and LDC": 8,
+      "SIDS": 35,
+      "Mixed/unclear": 2
+    },
+    "country_group_counts_current_un_any": {
+      "Contains neither SIDS nor LDC": 70,
+      "Contains LDC only": 61,
+      "Contains SIDS and LDC": 10,
+      "Contains SIDS only": 35
+    }
+  },
+  "known_ambiguities": [
+    "The report states the pipeline covers 119 countries. After normalizing Tanzania/United Republic of Tanzania into one canonical name, the clean country count is 118. If the source spellings are kept distinct but Côte d’Ivoire apostrophes are normalized, the count is 119.",
+    "FRLD B.9/7 gives aggregate SIDS/LDC counts but not row-level country-group tags. Row-level SIDS/LDC classifications here use current UN-system lists and mark mixed multi-country requests as Mixed/unclear.",
+    "Entity type is inferred from access modality and access entity names; it should be treated as an analytical classification, not an official FRLD field.",
+    "Region coding is designed to reproduce the FRLD region totals; Armenia is coded Asia-Pacific for this purpose."
+  ]
+}

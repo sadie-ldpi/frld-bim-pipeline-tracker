@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 -c ' *)",
+      "Bash(npm create *)",
+      "Read(//Users/sadiedecoste/**)",
+      "Bash(command -v brew)",
+      "Read(//opt/homebrew/bin/**)",
+      "Bash(brew install *)",
+      "Bash(npm -v)",
+      "Bash(npm install *)",
+      "Bash(npm uninstall *)",
+      "Bash(mkdir -p \"/Users/sadiedecoste/Documents/LDPI/FRLD Pipeline Dashboard/app/public/data\" && cp \"/Users/sadiedecoste/Documents/LDPI/FRLD Pipeline Dashboard/Data/\"*.json \"/Users/sadiedecoste/Documents/LDPI/FRLD Pipeline Dashboard/Data/\"*.csv \"/Users/sadiedecoste/Documents/LDPI/FRLD Pipeline Dashboard/Data/\"*.md \"/Users/sadiedecoste/Documents/LDPI/FRLD Pipeline Dashboard/app/public/data/\" && ls \"/Users/sadiedecoste/Documents/LDPI/FRLD Pipeline Dashboard/app/public/data/\")",
+      "Bash(npx tsc *)",
+      "Bash(npm run *)",
+      "Bash(git init *)",
+      "Bash(git add *)"
+    ]
+  }
+}

@@ -1,0 +1,89 @@
+export function Methodology() {
+  return (
+    <section aria-label="Methodology and about" className="rounded-lg border border-slate-200 bg-white p-5 shadow-sm">
+      <h2 className="text-lg font-semibold text-slate-900">Methodology &amp; about</h2>
+
+      <div className="mt-4 space-y-4 text-sm leading-relaxed text-slate-700">
+        <div>
+          <h3 className="font-semibold text-slate-800">Source document</h3>
+          <p>
+            FRLD/B.9/7, "Report on the status of the pipeline for the Barbados Implementation Modalities"
+            (document date 2026-07-05). Pipeline status as at 29 June 2026. The report identifies 198 funding
+            requests received in total, of which 176 form the formal BIM pipeline (Annex I) and 22 are
+            non-compliant or pending requests (Annex II), tracked separately from the formal pipeline.
+          </p>
+        </div>
+
+        <div>
+          <h3 className="font-semibold text-slate-800">Extraction and cleaning process</h3>
+          <p>
+            Data was extracted from the Annex I and Annex II tables of FRLD/B.9/7 and validated against the
+            report's own summary statistics (total requests, budget totals, regional and modality counts,
+            duration ranges). All cross-checks against the report passed: row count (176), project number
+            range (1–176), total requested budget (~USD 2.797bn vs. reported ~USD 2.8bn), average request size,
+            budget and duration ranges, access modality counts, and region counts all match the source document.
+          </p>
+        </div>
+
+        <div>
+          <h3 className="font-semibold text-slate-800">Official source fields vs. derived fields</h3>
+          <p>
+            Fields such as <code className="rounded bg-slate-100 px-1">project_no</code>,{" "}
+            <code className="rounded bg-slate-100 px-1">title</code>,{" "}
+            <code className="rounded bg-slate-100 px-1">country_raw</code>,{" "}
+            <code className="rounded bg-slate-100 px-1">access_modality</code>,{" "}
+            <code className="rounded bg-slate-100 px-1">project_budget_usd</code>,{" "}
+            <code className="rounded bg-slate-100 px-1">implementation_time_frame_years</code>, and{" "}
+            <code className="rounded bg-slate-100 px-1">stage_of_review</code> are taken directly from the
+            Annex I table. Fields such as region, SIDS/LDC group, entity type/scope, and stage display labels
+            are <strong>derived</strong> classifications built for this dashboard and should be treated as
+            analytical, not official FRLD categories. The full field-by-field breakdown is in the data
+            dictionary (downloadable below).
+          </p>
+        </div>
+
+        <div>
+          <h3 className="font-semibold text-slate-800">SIDS / LDC caveats</h3>
+          <p>
+            FRLD/B.9/7 gives aggregate SIDS/LDC counts but not row-level country-group tags. The row-level
+            SIDS/LDC classifications shown here use current UN-system lists, applied independently of the
+            report. Multi-country requests with mixed country statuses are marked "Mixed/unclear."
+          </p>
+        </div>
+
+        <div>
+          <h3 className="font-semibold text-slate-800">Multi-country budget caveat</h3>
+          <p>
+            For multi-country requests, the requested budget is reported as a single total for the whole
+            request. Any per-country equal-split figures shown (e.g. in country-level views) divide that total
+            evenly across listed countries for visualization purposes only — this is <strong>not</strong> an
+            official country-level allocation.
+          </p>
+        </div>
+
+        <div>
+          <h3 className="font-semibold text-slate-800">Other known ambiguities</h3>
+          <ul className="list-disc space-y-1 pl-5">
+            <li>
+              The report states the pipeline covers 119 countries. After normalizing Tanzania / United
+              Republic of Tanzania into one canonical name, the clean country count used here is 118.
+            </li>
+            <li>
+              Entity type/scope is inferred from access modality and access entity names; it is an analytical
+              classification, not an official FRLD field.
+            </li>
+            <li>Region coding reproduces the FRLD region totals; Armenia is coded Asia-Pacific for this purpose.</li>
+          </ul>
+        </div>
+
+        <div className="rounded-md border border-amber-200 bg-amber-50 p-3 text-amber-900">
+          <p>
+            <strong>Disclaimer:</strong> This dashboard is independently produced and is not affiliated with,
+            endorsed by, or maintained by the Fund for Responding to Loss and Damage. It uses publicly released
+            information from FRLD/B.9/7. Any errors in extraction, cleaning, or classification are our own.
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}

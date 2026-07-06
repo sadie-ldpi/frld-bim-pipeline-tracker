@@ -1,0 +1,34 @@
+﻿field,description,status
+project_no,"Unique row number from Annex I, parsed as integer.",Official/extracted
+title,Funding request title.,Official/extracted
+country_raw,Country field exactly as extracted from Annex I.,Official/extracted
+countries,Pipe-separated normalized country names for dashboard filtering.,Derived
+country_count,Number of countries listed in the request.,Derived
+is_multi_country,True if country_count > 1.,Derived
+region,"FRLD-style region: Africa, Asia-Pacific, Latin America and the Caribbean, or Eastern Europe.",Derived
+country_group_current_un_strict,Current UN-system SIDS/LDC row classification. Multi-country requests with mixed country statuses are Mixed/unclear.,Derived
+country_group_current_un_any,Any-country SIDS/LDC indicator for multi-country filtering.,Derived
+contains_sids_current_un,True if any listed country is on the current UN-system SIDS list used here.,Derived
+contains_ldc_current_un,True if any listed country is on the current UN LDC list used here.,Derived
+contains_country_that_is_both_sids_and_ldc_current_un,True if any listed country is both SIDS and LDC under current UN-system lists.,Derived
+access_modality,Access modality A/B/C from Annex I.,Official/extracted
+access_modality_label,Expanded description of access modality.,Derived from report footnote
+access_entity_access_ministry,Access entity/access ministry from Annex I.,Official/extracted
+access_entity_type_inferred,"Inferred entity type: national ministry/entity, national access entity, regional access entity, MDB/RDB, international access entity, or TBD.",Derived
+access_entity_scope_inferred,Simplified inferred entity scope.,Derived
+project_budget_usd,"Project budget requested, parsed as integer USD.",Official/extracted
+project_budget_millions_usd,Project budget in millions of USD.,Derived
+budget_per_country_equal_split_usd,Project budget divided equally by number of countries listed. Useful for country-level maps; not an official allocation.,Derived
+implementation_time_frame_years,"Implementation time frame in years, parsed as number.",Official/extracted
+implementation_time_frame_months,Implementation time frame in months.,Derived
+stage_of_review,Stage of review from Annex I.,Official/extracted
+stage_short,Short display label for stage.,Derived
+stage_order,Numeric order for stage sorting.,Derived
+source_document,Source annex.,Metadata
+source_document_title,Full source document title.,Metadata
+source_document_date,Document date from cover page.,Metadata
+pipeline_status_date,Pipeline status date from report title/summary.,Metadata
+source_pdf_page,PDF page where row appears.,Official/extracted
+derived_fields_date,Date derived fields were created.,Metadata
+classification_notes,Row-level note for ambiguous or normalized classifications.,Derived
+warning_flags,Semicolon-separated flags for rows needing caution.,Derived
