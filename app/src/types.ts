@@ -117,6 +117,11 @@ export interface Filters {
   is_multi_country: string | null; // "true" | "false" | null
 }
 
+// Sentinel value for the SIDS/LDC filter meaning "any country in the request is
+// SIDS and/or LDC", i.e. the union of the "SIDS only", "LDC only", and "SIDS and LDC"
+// buckets in country_group_current_un_any. Not one of the raw category values.
+export const SIDS_OR_LDC_COMBINED = "__any_sids_or_ldc__";
+
 export const EMPTY_FILTERS: Filters = {
   stage_short: null,
   access_modality_label: null,

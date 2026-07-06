@@ -43,11 +43,29 @@ export function Methodology() {
         </div>
 
         <div>
+          <h3 className="font-semibold text-slate-800">Stage of review vs. the report's Figure 7</h3>
+          <p>
+            The "funding requests by stage of review" chart uses the official, row-level{" "}
+            <code className="rounded bg-slate-100 px-1">stage_of_review</code> field from Annex I, which
+            assigns exactly one current stage per request and sums to the full pipeline of 176. The report's
+            narrative Figure 7 presents review-round counts (e.g. requests in a first vs. subsequent round of
+            conformity and technical review) that overlap with each other, so its bars sum to 181, not 176, and
+            its "conformity and technical review" figure (25) is higher than the Annex I row-level figure used
+            here (19). Both are accurate to their own definitions; this dashboard uses the row-level field
+            because it is mutually exclusive and reconciles to the full pipeline count.
+          </p>
+        </div>
+
+        <div>
           <h3 className="font-semibold text-slate-800">SIDS / LDC caveats</h3>
           <p>
             FRLD/B.9/7 gives aggregate SIDS/LDC counts but not row-level country-group tags. The row-level
             SIDS/LDC classifications shown here use current UN-system lists, applied independently of the
-            report. Multi-country requests with mixed country statuses are marked "Mixed/unclear."
+            report. Multi-country requests with mixed country statuses are marked "Mixed/unclear." The "SIDS or
+            LDC (combined)" filter option and the "SIDS and/or LDC requests" headline card show the union of
+            requests touching at least one SIDS and/or LDC country (106 of 176, ~60% of requests and ~61% of
+            requested budget) — distinct from the narrower "Contains SIDS and LDC" category, which covers
+            requests where the listed countries include both an individual SIDS and an individual LDC.
           </p>
         </div>
 

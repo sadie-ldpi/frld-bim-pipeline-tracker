@@ -11,7 +11,7 @@ export function RegionCountChart({ projects }: { projects: Project[] }) {
   return (
     <ChartCard title="Funding requests by region">
       <ResponsiveContainer width="100%" height="100%">
-        <BarChart data={data} margin={{ top: 8, right: 16, left: 0, bottom: 8 }}>
+        <BarChart data={data} margin={{ top: 8, right: 16, left: 12, bottom: 8 }}>
           <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
           <XAxis dataKey="name" tick={AXIS_STYLE} interval={0} angle={-15} textAnchor="end" height={70} />
           <YAxis tick={AXIS_STYLE} allowDecimals={false} />
@@ -33,7 +33,7 @@ export function RegionBudgetChart({ projects }: { projects: Project[] }) {
   return (
     <ChartCard title="Requested budget by region">
       <ResponsiveContainer width="100%" height="100%">
-        <BarChart data={data} margin={{ top: 8, right: 16, left: 0, bottom: 8 }}>
+        <BarChart data={data} margin={{ top: 8, right: 16, left: 12, bottom: 8 }}>
           <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
           <XAxis dataKey="name" tick={AXIS_STYLE} interval={0} angle={-15} textAnchor="end" height={70} />
           <YAxis tick={AXIS_STYLE} tickFormatter={(v: number) => formatUsd(v)} />

@@ -10,11 +10,34 @@ function shortModalityLabel(label: string): string {
   return match ? match[0] : label;
 }
 
+function ModalityLegend({ projects }: { projects: Project[] }) {
+  const labels = new Map<string, string>();
+  for (const p of projects) {
+    labels.set(shortModalityLabel(p.access_modality_label), p.access_modality_label);
+  }
+  const ordered = ["Modality A", "Modality B", "Modality C"].filter((k) => labels.has(k));
+
+  return (
+    <dl className="mt-3 space-y-1 border-t border-slate-100 pt-2 text-xs text-slate-500">
+      {ordered.map((key) => (
+        <div key={key} className="flex gap-1">
+          <dt className="shrink-0 font-medium text-slate-600">{key}:</dt>
+          <dd>{labels.get(key)?.replace(/^Modality [A-C] – /, "")}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
 export function ModalityCountChart({ projects }: { projects: Project[] }) {
   const data = countBy(projects, (p) => shortModalityLabel(p.access_modality_label));
 
   return (
-    <ChartCard title="Funding requests by access modality" description="Count of requests per modality (A/B/C)">
+    <ChartCard
+      title="Funding requests by access modality"
+      description="Count of requests per modality (A/B/C)"
+      footer={<ModalityLegend projects={projects} />}
+    >
       <ResponsiveContainer width="100%" height="100%">
         <BarChart data={data} margin={{ top: 8, right: 16, left: 0, bottom: 8 }}>
           <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />

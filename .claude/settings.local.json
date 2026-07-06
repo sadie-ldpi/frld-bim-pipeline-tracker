@@ -14,7 +14,15 @@
       "Bash(npx tsc *)",
       "Bash(npm run *)",
       "Bash(git init *)",
-      "Bash(git add *)"
+      "Bash(git add *)",
+      "Bash(git reset *)",
+      "Bash(git commit -m ' *)",
+      "Bash(python3 -c \"import pypdf\")",
+      "Bash(python3 -c \"import pdfplumber\")",
+      "Bash(python3 -c \"import fitz\")",
+      "Bash(pip install *)",
+      "Bash(pdftotext -layout \"FRLD_B.9_7 Report on the status of the pipeline for the BIM.pdf\" /private/tmp/claude-501/-Users-sadiedecoste-Documents-LDPI-FRLD-Pipeline-Dashboard/09146081-6266-410f-99c3-59b50884ace4/scratchpad/frld_report.txt)",
+      "Bash(kill 24482)"
     ]
   }
 }

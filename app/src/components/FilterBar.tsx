@@ -1,4 +1,4 @@
-import type { Filters, Project } from "../types";
+import { SIDS_OR_LDC_COMBINED, type Filters, type Project } from "../types";
 import { uniqueValues } from "../lib/filterProjects";
 
 interface Props {
@@ -46,6 +46,9 @@ export function FilterBar({ projects, filters, onChange }: Props) {
                 onChange={(e) => onChange({ ...filters, [key]: e.target.value || null })}
               >
                 <option value="">All</option>
+                {key === "country_group_current_un_any" && (
+                  <option value={SIDS_OR_LDC_COMBINED}>SIDS or LDC (combined)</option>
+                )}
                 {options.map((opt) => (
                   <option key={opt} value={opt} title={opt}>
                     {shortOptionLabel(key, opt)}

@@ -10,6 +10,7 @@ import { ModalityBudgetChart, ModalityCountChart } from "./components/charts/Mod
 import { RegionBudgetChart, RegionCountChart } from "./components/charts/RegionCharts";
 import { TopCountriesChart, TopEntitiesChart } from "./components/charts/EntityCountryCharts";
 import { DurationHistogram } from "./components/charts/DurationHistogram";
+import { AccessEntityScopeChart } from "./components/charts/AccessEntityScopeChart";
 import { useData } from "./hooks/useData";
 import { EMPTY_FILTERS, type Filters } from "./types";
 import { filterProjects } from "./lib/filterProjects";
@@ -57,6 +58,7 @@ function App() {
           <ModalityBudgetChart projects={filteredProjects} />
           <RegionCountChart projects={filteredProjects} />
           <RegionBudgetChart projects={filteredProjects} />
+          <AccessEntityScopeChart projects={filteredProjects} />
           <DurationHistogram projects={filteredProjects} />
           <TopEntitiesChart projects={filteredProjects} />
           <TopCountriesChart countryLong={filteredCountryLong} />

@@ -30,9 +30,10 @@ export function SummaryCards({ projects, summary }: Props) {
     summary?.extracted_table_metrics.unique_countries_clean_count ??
     new Set(projects.flatMap((p) => p.countries.split("|"))).size;
   const multiCountryCount = projects.filter((p) => p.is_multi_country).length;
+  const sidsOrLdcCount = projects.filter((p) => p.contains_sids_current_un || p.contains_ldc_current_un).length;
 
   return (
-    <section aria-label="Headline summary metrics" className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+    <section aria-label="Headline summary metrics" className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-7">
       <Card label="Funding requests" value={formatNumber(total)} sub="in formal BIM pipeline" />
       <Card label="Total requested budget" value={formatUsd(totalBudget)} />
       <Card label="Average request size" value={formatUsd(avgBudget)} />
@@ -42,6 +43,11 @@ export function SummaryCards({ projects, summary }: Props) {
         label="Multi-country requests"
         value={formatNumber(multiCountryCount)}
         sub={formatPercent(multiCountryCount, total)}
+      />
+      <Card
+        label="SIDS and/or LDC requests"
+        value={formatNumber(sidsOrLdcCount)}
+        sub={`${formatPercent(sidsOrLdcCount, total)} of requests`}
       />
     </section>
   );
