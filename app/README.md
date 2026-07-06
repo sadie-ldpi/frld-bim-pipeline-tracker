@@ -1,32 +1,29 @@
-# React + TypeScript + Vite
+# FRLD BIM Pipeline Tracker
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+An independent, static dashboard of funding requests submitted under the Barbados Implementation
+Modalities (BIM), based on FRLD/B.9/7, "Report on the status of the pipeline for the Barbados
+Implementation Modalities" (pipeline status as at 29 June 2026).
 
-Currently, two official plugins are available:
+This dashboard is independently produced and is not affiliated with, endorsed by, or maintained by
+the Fund for Responding to Loss and Damage. It uses publicly released information from FRLD/B.9/7.
+Any errors in extraction, cleaning, or classification are our own.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Stack
 
-## React Compiler
+Vite + React + TypeScript + Tailwind CSS + Recharts. No backend, no database — all data is served
+as static JSON/CSV from `public/data/`.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Development
 
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev      # start the dev server
+npm run build    # type-check and build for production
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Data
+
+The cleaned dataset lives in `public/data/` and is documented in `frld_bim_data_dictionary.csv`
+(field-by-field definitions and official vs. derived status) and
+`frld_bim_pipeline_validation_report.md` (cross-checks against the source report and known
+caveats). Both are linked from the dashboard's "Data downloads" section.
