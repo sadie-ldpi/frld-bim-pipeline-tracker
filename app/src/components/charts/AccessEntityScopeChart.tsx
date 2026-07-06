@@ -17,6 +17,18 @@ export function AccessEntityScopeChart({ projects }: { projects: Project[] }) {
     <ChartCard
       title="Funding requests by access entity scope"
       description="Whether the access entity/access ministry is national, regional, international, or an MDB/RDB (derived classification)"
+      footer={
+        <p className="mt-3 border-t border-slate-100 pt-2 text-xs text-slate-500">
+          Note: the report's Figure 5 covers only modality B and C requests (150 of 176) and has no separate
+          MDB/RDB category — it folds multilateral/regional development banks into "International" (107) or
+          "Regional" (19), alongside 24 national access entities (plus 26 modality A national-government
+          requests, for a report-wide national total of 50). This chart keeps MDB/RDB (9 requests: World Bank,
+          AfDB, ADB, IADB, CAF, BOAD) as its own bucket instead, so International (102) and Regional (14) are
+          correspondingly lower than the report's figures; International + Regional + MDB/RDB (125) is close to
+          the report's International + Regional total (126). Entity scope is an inferred, analytical field, not
+          an official FRLD classification (see Methodology).
+        </p>
+      }
     >
       <ResponsiveContainer width="100%" height="100%">
         <BarChart data={data} margin={{ top: 8, right: 16, left: 0, bottom: 8 }}>

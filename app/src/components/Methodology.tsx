@@ -88,7 +88,9 @@ export function Methodology() {
             </li>
             <li>
               Entity type/scope is inferred from access modality and access entity names; it is an analytical
-              classification, not an official FRLD field.
+              classification, not an official FRLD field. It also does not fully reconcile with the report's
+              Figure 5, which covers only modality B/C requests and has no separate MDB/RDB category (see the
+              note under the access entity scope chart).
             </li>
             <li>Region coding reproduces the FRLD region totals; Armenia is coded Asia-Pacific for this purpose.</li>
           </ul>
