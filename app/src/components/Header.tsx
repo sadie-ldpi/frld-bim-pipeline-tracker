@@ -4,7 +4,9 @@ export function Header() {
   return (
     <header className="border-b border-slate-200 bg-white">
       <div className="mx-auto flex max-w-7xl items-start gap-4 px-4 py-8 sm:px-6 lg:px-8">
-        <img src={ldpiLogo} alt="LDPI — Loss & Damage Policy Institute" className="h-16 w-16 shrink-0 sm:h-20 sm:w-20" />
+        <a href="https://ldpolicy.org" target="_blank" rel="noopener noreferrer" className="shrink-0">
+          <img src={ldpiLogo} alt="LDPI — Loss & Damage Policy Institute" className="h-16 w-16 sm:h-20 sm:w-20" />
+        </a>
         <div>
           <h1 className="text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
             FRLD BIM Pipeline Tracker
