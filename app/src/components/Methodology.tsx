@@ -80,17 +80,30 @@ export function Methodology() {
         </div>
 
         <div>
+          <h3 className="font-semibold text-slate-800">Access entity scope: no official row-level field</h3>
+          <p>
+            FRLD/B.9/7 does not tag each individual request as National, Regional, International, or MDB/RDB —
+            Annex I only records the access entity's name and its access modality (A/B/C). The report gives
+            entity-scope breakdowns only as pipeline-wide aggregates: 26 requests through modality A (direct
+            access via national governments), and of the 150 requests through modality B/C, 107 through
+            international access entities, 24 through national access entities, and 19 through regional access
+            entities (paragraphs 11–12 and Figure 5) — a report-wide national total of 50 (28.4%). A row-level{" "}
+            <code className="rounded bg-slate-100 px-1">access_entity_scope_inferred</code> field exists in the
+            underlying data and drives the "access entity scope" filter, but it was inferred per entity during
+            cleaning rather than taken from an official source, and we found it inconsistent even on its own
+            terms (e.g. the Caribbean Development Bank is tagged "Regional" while functionally identical
+            regional development banks like AfDB are tagged "MDB/RDB"). Because of that, we do not chart it as
+            if it were a validated breakdown; the aggregate figures above are the only entity-scope numbers we
+            treat as authoritative.
+          </p>
+        </div>
+
+        <div>
           <h3 className="font-semibold text-slate-800">Other known ambiguities</h3>
           <ul className="list-disc space-y-1 pl-5">
             <li>
               The report states the pipeline covers 119 countries. After normalizing Tanzania / United
               Republic of Tanzania into one canonical name, the clean country count used here is 118.
-            </li>
-            <li>
-              Entity type/scope is inferred from access modality and access entity names; it is an analytical
-              classification, not an official FRLD field. It also does not fully reconcile with the report's
-              Figure 5, which covers only modality B/C requests and has no separate MDB/RDB category (see the
-              note under the access entity scope chart).
             </li>
             <li>Region coding reproduces the FRLD region totals; Armenia is coded Asia-Pacific for this purpose.</li>
           </ul>
