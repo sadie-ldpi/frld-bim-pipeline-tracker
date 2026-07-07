@@ -22,7 +22,8 @@
       "Bash(python3 -c \"import fitz\")",
       "Bash(pip install *)",
       "Bash(pdftotext -layout \"FRLD_B.9_7 Report on the status of the pipeline for the BIM.pdf\" /private/tmp/claude-501/-Users-sadiedecoste-Documents-LDPI-FRLD-Pipeline-Dashboard/09146081-6266-410f-99c3-59b50884ace4/scratchpad/frld_report.txt)",
-      "Bash(kill 24482)"
+      "Bash(kill 24482)",
+      "WebSearch"
     ]
   }
 }

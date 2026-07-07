@@ -11,6 +11,7 @@ import { RegionBudgetChart, RegionCountChart } from "./components/charts/RegionC
 import { TopCountriesChart, TopEntitiesChart } from "./components/charts/EntityCountryCharts";
 import { DurationHistogram } from "./components/charts/DurationHistogram";
 import { SidsLdcBudgetChart, SidsLdcCountChart } from "./components/charts/SidsLdcCharts";
+import { AccessEntityScopeChart } from "./components/charts/AccessEntityScopeChart";
 import { useData } from "./hooks/useData";
 import { EMPTY_FILTERS, type Filters } from "./types";
 import { filterProjects } from "./lib/filterProjects";
@@ -60,6 +61,7 @@ function App() {
           <RegionBudgetChart projects={filteredProjects} />
           <SidsLdcCountChart projects={filteredProjects} />
           <SidsLdcBudgetChart projects={filteredProjects} />
+          <AccessEntityScopeChart projects={filteredProjects} />
           <DurationHistogram projects={filteredProjects} />
           <TopEntitiesChart projects={filteredProjects} />
           <TopCountriesChart countryLong={filteredCountryLong} />
