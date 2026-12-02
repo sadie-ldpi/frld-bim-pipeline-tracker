@@ -57,35 +57,6 @@ export function Methodology() {
           </p>
         </div>
 
-        <div>
-          <h3 className="font-semibold text-teal">Possible errors and inconsistencies in the source</h3>
-          <ul className="list-disc space-y-1 pl-5">
-            <li>
-              Belize (row 10) is classified as LDC. Belize is a SIDS and is not on the UN LDC list. It is shown as
-              published.
-            </li>
-            <li>
-              Georgia (row 59) has an implementation time frame of 8 months, below the 1.5–8 year range stated in the
-              report. It may mean 8 years. It is shown as published.
-            </li>
-            <li>
-              Seven modality A requests list their access ministry as "TBD" because the ministry has not yet been
-              named.
-            </li>
-            <li>
-              The report's Figure 5 shows 108 international and 16 regional access entities; the table and paragraph
-              14 show 110 and 20. This tracker uses the table.
-            </li>
-            <li>
-              The pending-entry table is headed Annex II in the PDF, but the report text calls it Annex III.
-            </li>
-            <li>
-              Some country names are normalized for counting and filtering (e.g. "Lao PDR" to "Lao People's
-              Democratic Republic", "Tanzania" to "United Republic of Tanzania").
-            </li>
-          </ul>
-        </div>
-
         <div className="rounded-md border border-rule border-l-4 border-l-orange bg-sand p-3 text-ink">
           <p>
             <strong>Disclaimer:</strong> This dashboard is independently produced and is not affiliated with,
