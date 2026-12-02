@@ -1,0 +1,36 @@
+{
+  "source_document": "FRLD/B.10/10",
+  "source_document_title": "Report on the status of BIM funding requests",
+  "source_document_date": "2026-11-30",
+  "status_date": "2026-11-30",
+  "source_pdf_url": "https://www.frld.org/sites/default/files/FRLD_B.10_10_Report%20on%20the%20status%20of%20BIM%20funding%20requests.pdf",
+  "requests_annex": "Annex II",
+  "pending_annex": "Annex III",
+  "requests_csv": "b10_10_funding_requests.csv",
+  "pending_csv": "b10_10_pending_entry.csv",
+  "pending_country_regions": {"Afghanistan": "Asia-Pacific"},
+  "reported": {
+    "funding_requests_received": 198,
+    "funding_requests_on_list": 181,
+    "funding_requests_pending_entry": 17,
+    "funding_requests_in_bim_pipeline": 145,
+    "total_requested_budget_approx_usd": 2900000000,
+    "average_request_size_approx_usd": 16000000,
+    "average_duration_years": 4.1,
+    "budget_range_usd": [5000000, 20000000],
+    "duration_range_years": [1.5, 8.0],
+    "country_count": 119,
+    "region_counts": {"Africa": 86, "Asia-Pacific": 48, "Latin America and the Caribbean": 42, "Eastern Europe": 5},
+    "region_budget_approx_usd": {"Africa": 1500000000, "Asia-Pacific": 750200000, "Latin America and the Caribbean": 615300000, "Eastern Europe": 60700000},
+    "access_modality_counts": {"A": 26, "B": 6, "C": 149},
+    "sids_ldc_counts": {"Neither": 71, "LDC": 65, "SIDS": 34, "SIDS/LDC": 11},
+    "access_entity_type_counts_text_para_14": {"International": 110, "National": 25, "Regional": 20},
+    "access_entity_type_counts_figure_5": {"International": 108, "National": 25, "Regional": 16},
+    "stage_counts_figure_7": {"Completeness check: incomplete": 32, "Pending alignment with eligible activities for funding": 4}
+  },
+  "notes": [
+    "The pending-entry table is headed 'Annex II' on pp. 47-48 of the PDF, but paragraph 5 of the report calls it Annex III. This tracker follows paragraph 5.",
+    "Figure 5 of the report shows 108 international and 16 regional access entities; paragraph 14 and the row-level table show 110 and 20. This tracker uses the row-level table.",
+    "The report's SIDS/LDC budget figures (Figure 2b) split multi-country budgets equally across countries. This tracker assigns each request's full budget to its row-level SIDS/LDC classification, so budget totals by group differ slightly from Figure 2b."
+  ]
+}

@@ -8,10 +8,10 @@ interface Props {
 
 function Card({ label, value, sub }: { label: string; value: string; sub?: string }) {
   return (
-    <div className="rounded-lg border border-slate-200 bg-white p-4 shadow-sm">
-      <p className="text-xs font-medium uppercase tracking-wide text-slate-500">{label}</p>
-      <p className="mt-1 text-2xl font-semibold text-slate-900">{value}</p>
-      {sub && <p className="mt-1 text-xs text-slate-500">{sub}</p>}
+    <div className="rounded-md border border-rule border-l-4 border-l-orange bg-white p-4">
+      <p className="text-xs font-semibold uppercase tracking-wide text-teal">{label}</p>
+      <p className="mt-1 font-serif text-3xl font-bold text-ink xl:text-2xl">{value}</p>
+      {sub && <p className="mt-1 text-xs text-muted">{sub}</p>}
     </div>
   );
 }
@@ -25,16 +25,16 @@ export function SummaryCards({ projects, summary }: Props) {
     summary?.extracted_table_metrics.average_requested_budget_usd ?? totalBudget / (total || 1);
   const avgDuration =
     summary?.extracted_table_metrics.average_implementation_time_frame_years ??
-    projects.reduce((acc, p) => acc + p.implementation_time_frame_years, 0) / (total || 1);
+    projects.reduce((acc, p) => acc + p.implementation_time_frame_months / 12, 0) / (total || 1);
   const countryCount =
-    summary?.extracted_table_metrics.unique_countries_clean_count ??
+    summary?.extracted_table_metrics.unique_countries_count ??
     new Set(projects.flatMap((p) => p.countries.split("|"))).size;
   const multiCountryCount = projects.filter((p) => p.is_multi_country).length;
-  const sidsOrLdcCount = projects.filter((p) => p.contains_sids_current_un || p.contains_ldc_current_un).length;
+  const sidsOrLdcCount = projects.filter((p) => p.is_sids_or_ldc).length;
 
   return (
-    <section aria-label="Headline summary metrics" className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-7">
-      <Card label="Funding requests" value={formatNumber(total)} sub="in formal BIM pipeline" />
+    <section aria-label="Headline summary metrics" className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7">
+      <Card label="Funding requests" value={formatNumber(total)} sub="on the BIM funding request list" />
       <Card label="Total requested budget" value={formatUsd(totalBudget)} />
       <Card label="Average request size" value={formatUsd(avgBudget)} />
       <Card label="Average duration" value={`${avgDuration.toFixed(1)} yrs`} />

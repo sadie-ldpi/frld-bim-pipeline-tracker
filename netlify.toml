@@ -7,3 +7,10 @@
   from = "/*"
   to = "/index.html"
   status = 200
+
+# Only this site and ldpolicy.org may show the tracker in an iframe.
+# frame-ancestors applies to every page and file the site serves.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "frame-ancestors 'self' https://ldpolicy.org https://www.ldpolicy.org"

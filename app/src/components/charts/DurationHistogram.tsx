@@ -1,6 +1,6 @@
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import type { Project } from "../../types";
-import { AXIS_STYLE, CHART_COLORS } from "./colors";
+import { AXIS_STYLE, COUNT_COLOR, GRID_COLOR, TOOLTIP_PROPS } from "./colors";
 import { ChartCard } from "./ChartCard";
 import { formatNumber } from "../../lib/format";
 
@@ -25,11 +25,11 @@ export function DurationHistogram({ projects }: { projects: Project[] }) {
     >
       <ResponsiveContainer width="100%" height="100%">
         <BarChart data={data} margin={{ top: 8, right: 16, left: 0, bottom: 8 }}>
-          <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+          <CartesianGrid strokeDasharray="3 3" stroke={GRID_COLOR} />
           <XAxis dataKey="name" tick={AXIS_STYLE} />
           <YAxis tick={AXIS_STYLE} allowDecimals={false} />
-          <Tooltip formatter={(v) => formatNumber(Number(v))} />
-          <Bar dataKey="value" fill={CHART_COLORS[7]} radius={[4, 4, 0, 0]} name="Requests" />
+          <Tooltip {...TOOLTIP_PROPS} formatter={(v) => formatNumber(Number(v))} />
+          <Bar dataKey="value" maxBarSize={56} fill={COUNT_COLOR} radius={[4, 4, 0, 0]} name="Requests" />
         </BarChart>
       </ResponsiveContainer>
     </ChartCard>

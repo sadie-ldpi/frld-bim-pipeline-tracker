@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="63 47 373 191" width="1000" height="511">
+  <title>LDPI umbrella icon</title>
+  <g id="umbrella" fill="#D2600F">
+    <path id="canopy" d="M75.14 214.12A174.65 154.69 0 0 1 424.43 214.12A58.22 33.93 0 0 0 308 214.12A58.22 33.93 0 0 0 191.57 214.12A58.22 33.93 0 0 0 75.14 214.12Z"/>
+    <rect id="handle" x="244.6" y="179.19" width="10.38" height="47.1" rx="1.2"/>
+  </g>
+</svg>
