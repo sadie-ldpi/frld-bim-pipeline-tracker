@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Header } from "./components/Header";
 import { SummaryCards } from "./components/SummaryCards";
 import { FilterBar } from "./components/FilterBar";
@@ -11,14 +11,20 @@ import { RegionBudgetChart, RegionCountChart } from "./components/charts/RegionC
 import { TopCountriesChart, TopEntitiesChart } from "./components/charts/EntityCountryCharts";
 import { DurationHistogram } from "./components/charts/DurationHistogram";
 import { SidsLdcBudgetChart, SidsLdcCountChart } from "./components/charts/SidsLdcCharts";
-import { AccessEntityScopeChart } from "./components/charts/AccessEntityScopeChart";
+import { AccessEntityTypeChart } from "./components/charts/AccessEntityTypeChart";
 import { useData } from "./hooks/useData";
 import { EMPTY_FILTERS, type Filters } from "./types";
 import { filterProjects } from "./lib/filterProjects";
+import { isEmbedMode, startHeightReporting } from "./lib/embed";
 
 function App() {
   const { projects, countryLong, summary, loading, error } = useData();
   const [filters, setFilters] = useState<Filters>(EMPTY_FILTERS);
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  // Tell the host page our height when shown in an iframe. Re-run once data has loaded,
+  // because the loading message is rendered in a different element.
+  useEffect(() => (rootRef.current ? startHeightReporting(rootRef.current) : undefined), [loading, error]);
 
   const noFiltersActive = useMemo(() => Object.values(filters).every((v) => v === null), [filters]);
   const filteredProjects = useMemo(() => filterProjects(projects, filters), [projects, filters]);
@@ -30,25 +36,25 @@ function App() {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center text-slate-500">
-        Loading pipeline data…
+      <div ref={rootRef} className={`flex items-center justify-center text-muted ${isEmbedMode ? "py-24" : "min-h-screen"}`}>
+        Loading funding request data…
       </div>
     );
   }
 
   if (error) {
     return (
-      <div className="flex min-h-screen items-center justify-center text-red-600">
+      <div ref={rootRef} className={`flex items-center justify-center text-rust ${isEmbedMode ? "py-24" : "min-h-screen"}`}>
         Failed to load data: {error}
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-slate-50">
-      <Header />
+    <div ref={rootRef} className={isEmbedMode ? "flow-root" : "min-h-screen bg-sand"}>
+      <Header compact={isEmbedMode} />
 
-      <main className="mx-auto max-w-7xl space-y-6 px-4 py-6 sm:px-6 lg:px-8">
+      <main className={`mx-auto max-w-7xl space-y-6 ${isEmbedMode ? "px-1 py-4" : "px-4 py-6 sm:px-6 lg:px-8"}`}>
         <SummaryCards projects={filteredProjects} summary={noFiltersActive ? summary : null} />
 
         <FilterBar projects={projects} filters={filters} onChange={setFilters} />
@@ -61,7 +67,7 @@ function App() {
           <RegionBudgetChart projects={filteredProjects} />
           <SidsLdcCountChart projects={filteredProjects} />
           <SidsLdcBudgetChart projects={filteredProjects} />
-          <AccessEntityScopeChart projects={filteredProjects} />
+          <AccessEntityTypeChart projects={filteredProjects} />
           <DurationHistogram projects={filteredProjects} />
           <TopEntitiesChart projects={filteredProjects} />
           <TopCountriesChart countryLong={filteredCountryLong} />
@@ -73,9 +79,9 @@ function App() {
 
         <Downloads />
 
-        <footer className="py-6 text-center text-xs text-slate-400">
-          Source: FRLD/B.9/7, "Report on the status of the pipeline for the Barbados Implementation
-          Modalities." Independent, unofficial dashboard.
+        <footer className="py-6 text-center text-xs text-muted">
+          Source: FRLD/B.10/10, "Report on the status of BIM funding requests" (30 November 2026).
+          Independent, unofficial dashboard.
         </footer>
       </main>
     </div>

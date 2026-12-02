@@ -1,7 +1,7 @@
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import type { CountryLongRow, Project } from "../../types";
 import { countBy, topN } from "../../lib/aggregate";
-import { AXIS_STYLE, CHART_COLORS } from "./colors";
+import { AXIS_STYLE, COUNT_COLOR, GRID_COLOR, TOOLTIP_PROPS } from "./colors";
 import { ChartCard } from "./ChartCard";
 import { formatNumber } from "../../lib/format";
 
@@ -48,7 +48,7 @@ function WrappedCategoryTick(props: {
   return (
     <g transform={`translate(${x},${y})`}>
       {lines.map((line, i) => (
-        <text key={i} x={0} y={0} dy={startDy + i * lineHeight + 4} textAnchor="end" fontSize={11} fill="#475569">
+        <text key={i} x={0} y={0} dy={startDy + i * lineHeight + 4} textAnchor="end" fontSize={11} fill="#4a5d5f">
           {line}
         </text>
       ))}
@@ -64,17 +64,28 @@ function entityShortLabel(name: string): string {
 
 export function TopEntitiesChart({ projects }: { projects: Project[] }) {
   const data = topN(
-    countBy(projects, (p) => p.access_entity_access_ministry),
+    countBy(
+      projects.filter((p) => p.access_entity_access_ministry !== "TBD"),
+      (p) => p.access_entity_access_ministry,
+    ),
     10,
   )
     .sort((a, b) => a.value - b.value)
     .map((d) => ({ ...d, label: entityShortLabel(d.name) }));
 
   return (
-    <ChartCard title="Top 10 access entities by number of requests" height={360}>
+    <ChartCard
+      title="Top 10 access entities by number of requests"
+      height={360}
+      footer={
+        <p className="mt-3 border-t border-rule/70 pt-2 text-xs text-muted">
+          Excludes modality A requests whose access ministry is not yet named ("TBD" in the source).
+        </p>
+      }
+    >
       <ResponsiveContainer width="100%" height="100%">
         <BarChart data={data} layout="vertical" margin={{ top: 8, right: 24, left: 8, bottom: 8 }}>
-          <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+          <CartesianGrid strokeDasharray="3 3" stroke={GRID_COLOR} />
           <XAxis type="number" tick={AXIS_STYLE} allowDecimals={false} />
           <YAxis
             type="category"
@@ -82,8 +93,8 @@ export function TopEntitiesChart({ projects }: { projects: Project[] }) {
             tick={(props) => <WrappedCategoryTick {...props} maxCharsPerLine={16} />}
             width={130}
           />
-          <Tooltip formatter={(v) => formatNumber(Number(v))} labelFormatter={(_, p) => p?.[0]?.payload?.name} />
-          <Bar dataKey="value" fill={CHART_COLORS[5]} radius={[0, 4, 4, 0]} name="Requests" />
+          <Tooltip {...TOOLTIP_PROPS} formatter={(v) => formatNumber(Number(v))} labelFormatter={(_, p) => p?.[0]?.payload?.name} />
+          <Bar dataKey="value" maxBarSize={56} fill={COUNT_COLOR} radius={[0, 4, 4, 0]} name="Requests" />
         </BarChart>
       </ResponsiveContainer>
     </ChartCard>
@@ -100,7 +111,7 @@ export function TopCountriesChart({ countryLong }: { countryLong: CountryLongRow
     <ChartCard title="Top 10 countries by number of requests" height={360}>
       <ResponsiveContainer width="100%" height="100%">
         <BarChart data={data} layout="vertical" margin={{ top: 8, right: 24, left: 8, bottom: 8 }}>
-          <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+          <CartesianGrid strokeDasharray="3 3" stroke={GRID_COLOR} />
           <XAxis type="number" tick={AXIS_STYLE} allowDecimals={false} />
           <YAxis
             type="category"
@@ -108,8 +119,8 @@ export function TopCountriesChart({ countryLong }: { countryLong: CountryLongRow
             tick={(props) => <WrappedCategoryTick {...props} maxCharsPerLine={18} />}
             width={140}
           />
-          <Tooltip formatter={(v) => formatNumber(Number(v))} />
-          <Bar dataKey="value" fill={CHART_COLORS[6]} radius={[0, 4, 4, 0]} name="Requests" />
+          <Tooltip {...TOOLTIP_PROPS} formatter={(v) => formatNumber(Number(v))} />
+          <Bar dataKey="value" maxBarSize={56} fill={COUNT_COLOR} radius={[0, 4, 4, 0]} name="Requests" />
         </BarChart>
       </ResponsiveContainer>
     </ChartCard>

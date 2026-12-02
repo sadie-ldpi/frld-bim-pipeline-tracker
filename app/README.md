@@ -1,11 +1,11 @@
 # FRLD BIM Pipeline Tracker
 
 An independent, static dashboard of funding requests submitted under the Barbados Implementation
-Modalities (BIM), based on FRLD/B.9/7, "Report on the status of the pipeline for the Barbados
-Implementation Modalities" (pipeline status as at 29 June 2026).
+Modalities (BIM), based on FRLD/B.10/10, "Report on the status of BIM funding requests"
+(status as at 30 November 2026).
 
 This dashboard is independently produced and is not affiliated with, endorsed by, or maintained by
-the Fund for Responding to Loss and Damage. It uses publicly released information from FRLD/B.9/7.
+the Fund for Responding to Loss and Damage. It uses publicly released information from FRLD/B.10/10.
 Any errors in extraction, cleaning, or classification are our own.
 
 ## Stack
@@ -27,3 +27,51 @@ The cleaned dataset lives in `public/data/` and is documented in `frld_bim_data_
 (field-by-field definitions and official vs. derived status) and
 `frld_bim_pipeline_validation_report.md` (cross-checks against the source report and known
 caveats). Both are linked from the dashboard's "Data downloads" section.
+
+## Updating the data for a new FRLD report
+
+The data is built in two steps by the scripts in `../scripts/`. Run them from the repository root.
+
+1. **Extract the tables from the PDF** (needs `pip install pdfplumber`). Save the PDF in `Data/`, find the
+   page ranges of the two tables, and run:
+
+   ```bash
+   python3 scripts/extract_annex_tables.py "Data/<report>.pdf" \
+       --requests-pages 13-46 --pending-pages 47-48 --out-dir Data/source --prefix b10_10
+   ```
+
+   Review the two CSVs it writes in `Data/source/` against the PDF and correct them by hand if needed.
+
+2. **Build the tracker data** (standard library only). Copy `Data/source/b10_10_report.json` for the new
+   report, update the document details and the figures the report states, add any row notes to
+   `<prefix>_review_notes.json`, then run:
+
+   ```bash
+   python3 scripts/build_tracker_data.py Data/source/<prefix>_report.json
+   ```
+
+   It writes the data files to `Data/` and `app/public/data/` and checks them against the report's figures.
+   It stops with an error if a check fails, or if the report uses a stage of review or SIDS/LDC label the
+   script doesn't know yet (add it to `STAGES` or `SIDS_LDC_GROUPS`).
+
+3. Update the report references in the app text (header, methodology, chart notes, footer, `index.html`).
+
+
+## Embedding on ldpolicy.org
+
+The tracker can be shown inside an iframe on ldpolicy.org. The ready-to-paste WordPress snippet is
+`../embed/wordpress-snippet.html`; paste it into a Custom HTML block.
+
+- **Embed mode:** `?embed=1` hides the dark title band (the host page has its own title), makes the
+  background transparent, and shows a short line with the status date, the source link and a link to
+  the full-screen tracker. Without `?embed=1` the tracker looks the same as before.
+- **Auto-height:** inside an iframe, the tracker posts its height to the parent page
+  (`{ type: "ldpi-bim-tracker:height", height }`). The snippet's script accepts it only from
+  `https://bim-tracker.ldpolicy.org` and only sets the iframe's height. If WordPress strips the
+  script, the iframe keeps a fixed height and scrolls inside itself.
+- **Who can embed it:** `netlify.toml` sends `Content-Security-Policy: frame-ancestors 'self'
+  https://ldpolicy.org https://www.ldpolicy.org`, so browsers refuse to show the tracker in an
+  iframe on any other site. Add a domain there if the tracker should appear somewhere else.
+- **Don't use viewport units (`vh`) for heights** in the app. Inside an iframe that is sized to fit
+  its content, `vh` grows with the iframe and creates a resize loop. Use fixed pixel heights instead
+  (the table uses `max-h-[640px]`).

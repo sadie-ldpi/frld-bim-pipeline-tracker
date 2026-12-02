@@ -1,8 +1,49 @@
+@import "@fontsource-variable/inter/wght.css";
+@import "@fontsource/spectral/latin-700.css";
+@import "@fontsource/spectral/latin-ext-700.css";
 @import "tailwindcss";
+
+/* LDPI design tokens, taken from the ldpolicy.org theme (Appearance > Editor > Styles). */
+@theme {
+  --font-sans: "Inter Variable", Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: Spectral, Georgia, "Times New Roman", serif;
+
+  --color-ink: #16383c;
+  --color-body: #24383a;
+  --color-muted: #4a5d5f;
+  --color-teal: #28666e;
+  --color-orange: #d2600f;
+  --color-rust: #8f410a;
+  --color-sage: #7c9885;
+  --color-dry-sage: #b5b682;
+  --color-cream: #fff1d7;
+  --color-sand: #fdf1d7;
+  --color-peach: #fedc97;
+  --color-rule: #ead9b5;
+}
 
 body {
   margin: 0;
-  background-color: #f7f7f8;
-  color: #1f2430;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--color-sand);
+  color: var(--color-body);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Embed mode (?embed=1): let the host page's background show through the iframe. */
+html.embed body {
+  background-color: transparent;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+/* Same focus ring as the website. */
+:where(a, button, input, select, summary):focus-visible {
+  outline: 3px solid var(--color-orange);
+  outline-offset: 3px;
+  border-radius: 2px;
 }

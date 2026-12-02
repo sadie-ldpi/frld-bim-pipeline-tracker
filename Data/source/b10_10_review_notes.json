@@ -1,0 +1,15 @@
+{
+  "_about": "Row-level notes added during review. Keyed by the report's row number (No.). Each entry adds a classification note and warning flags to that row; the published values are never changed.",
+  "10": {
+    "note": "FRLD classifies Belize as LDC. Belize is a SIDS and is not on the UN LDC list; this may be an error in the source. The official FRLD label is shown.",
+    "flags": ["possible_source_error"]
+  },
+  "12": {
+    "note": "Closing parenthesis missing from the title in the source.",
+    "flags": []
+  },
+  "59": {
+    "note": "The source gives an implementation time frame of 8 months, below the 1.5-8 year range stated in paragraph 6 of the report. It may mean 8 years. Shown as published.",
+    "flags": ["possible_source_error"]
+  }
+}

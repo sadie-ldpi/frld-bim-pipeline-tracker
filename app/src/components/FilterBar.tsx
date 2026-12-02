@@ -1,4 +1,4 @@
-import { SIDS_OR_LDC_COMBINED, type Filters, type Project } from "../types";
+import { EMPTY_FILTERS, SIDS_OR_LDC_COMBINED, type Filters, type Project } from "../types";
 import { uniqueValues } from "../lib/filterProjects";
 
 interface Props {
@@ -11,9 +11,18 @@ const FILTER_FIELDS: { key: keyof Filters; label: string }[] = [
   { key: "stage_short", label: "Stage of review" },
   { key: "access_modality_label", label: "Access modality" },
   { key: "region", label: "Region" },
-  { key: "country_group_current_un_any", label: "SIDS / LDC status" },
-  { key: "access_entity_scope_inferred", label: "Access entity scope" },
+  { key: "sids_ldc_group", label: "SIDS / LDC classification" },
+  { key: "access_entity_type", label: "Access entity type" },
 ];
+
+// Stage options follow the review sequence rather than alphabetical order.
+function optionsFor(projects: Project[], key: keyof Filters): string[] {
+  if (key === "stage_short") {
+    const order = new Map(projects.map((p) => [p.stage_short, p.stage_order]));
+    return Array.from(order.keys()).sort((a, b) => (order.get(a) ?? 0) - (order.get(b) ?? 0));
+  }
+  return uniqueValues(projects, key as keyof Project);
+}
 
 function shortOptionLabel(key: keyof Filters, value: string): string {
   if (key === "access_modality_label") {
@@ -24,19 +33,19 @@ function shortOptionLabel(key: keyof Filters, value: string): string {
 }
 
 const SELECT_CLASS =
-  "w-56 truncate rounded-md border border-slate-300 bg-white px-2 py-1.5 text-sm text-slate-800 focus:border-slate-500 focus:outline-none";
+  "w-full truncate rounded-md sm:w-56 border border-rule bg-white px-2 py-1.5 text-sm text-ink hover:border-ink focus:border-ink";
 
 export function FilterBar({ projects, filters, onChange }: Props) {
   const hasActive = Object.values(filters).some((v) => v !== null);
 
   return (
-    <section aria-label="Filters" className="rounded-lg border border-slate-200 bg-white p-4 shadow-sm">
+    <section aria-label="Filters" className="rounded-md border border-rule bg-white p-4">
       <div className="flex flex-wrap items-end gap-3">
         {FILTER_FIELDS.map(({ key, label }) => {
-          const options = uniqueValues(projects, key as keyof Project);
+          const options = optionsFor(projects, key);
           return (
-            <div key={key} className="flex flex-col gap-1">
-              <label htmlFor={`filter-${key}`} className="text-xs font-medium text-slate-600">
+            <div key={key} className="flex w-full flex-col gap-1 sm:w-auto">
+              <label htmlFor={`filter-${key}`} className="text-xs font-semibold text-teal">
                 {label}
               </label>
               <select
@@ -46,8 +55,8 @@ export function FilterBar({ projects, filters, onChange }: Props) {
                 onChange={(e) => onChange({ ...filters, [key]: e.target.value || null })}
               >
                 <option value="">All</option>
-                {key === "country_group_current_un_any" && (
-                  <option value={SIDS_OR_LDC_COMBINED}>SIDS or LDC (combined)</option>
+                {key === "sids_ldc_group" && (
+                  <option value={SIDS_OR_LDC_COMBINED}>SIDS and/or LDC (combined)</option>
                 )}
                 {options.map((opt) => (
                   <option key={opt} value={opt} title={opt}>
@@ -58,8 +67,8 @@ export function FilterBar({ projects, filters, onChange }: Props) {
             </div>
           );
         })}
-        <div className="flex flex-col gap-1">
-          <label htmlFor="filter-multi" className="text-xs font-medium text-slate-600">
+        <div className="flex w-full flex-col gap-1 sm:w-auto">
+          <label htmlFor="filter-multi" className="text-xs font-semibold text-teal">
             Multi-country
           </label>
           <select
@@ -76,17 +85,8 @@ export function FilterBar({ projects, filters, onChange }: Props) {
         {hasActive && (
           <button
             type="button"
-            onClick={() =>
-              onChange({
-                stage_short: null,
-                access_modality_label: null,
-                region: null,
-                country_group_current_un_any: null,
-                access_entity_scope_inferred: null,
-                is_multi_country: null,
-              })
-            }
-            className="rounded-md border border-slate-300 px-3 py-1.5 text-sm text-slate-600 hover:bg-slate-50"
+            onClick={() => onChange(EMPTY_FILTERS)}
+            className="rounded-md border-2 border-ink px-3 py-1 text-sm font-semibold text-ink hover:bg-ink hover:text-white"
           >
             Clear filters
           </button>

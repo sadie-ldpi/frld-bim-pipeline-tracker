@@ -1,0 +1,39 @@
+<!--
+  FRLD BIM Pipeline Tracker: embed for ldpolicy.org
+
+  Paste everything below this comment into a WordPress "Custom HTML" block.
+  Put the block inside a Group block set to "Wide width" so the tracker has room for its charts.
+
+  - The iframe loads the tracker in embed mode (?embed=1): no dark title band, transparent background.
+  - The script resizes the iframe to fit the tracker, so the page has a single scrollbar.
+    It only accepts messages from bim-tracker.ldpolicy.org and only ever sets the iframe's height.
+  - If WordPress removes the <script> when you save, the iframe keeps its starting height
+    (2600px) and scrolls inside itself. Everything still works.
+-->
+<div class="ldpi-bim-tracker-embed">
+  <iframe
+    id="ldpi-bim-tracker"
+    src="https://bim-tracker.ldpolicy.org/?embed=1"
+    title="FRLD BIM Pipeline Tracker: funding requests under the Barbados Implementation Modalities"
+    loading="lazy"
+    style="display:block;width:100%;height:2600px;border:0;"
+  ></iframe>
+  <p style="margin-top:0.75rem;font-size:0.9rem;">
+    <a href="https://bim-tracker.ldpolicy.org/" target="_blank" rel="noopener">Open the tracker in a new tab</a>
+  </p>
+</div>
+<script>
+  (function () {
+    var TRACKER_ORIGIN = "https://bim-tracker.ldpolicy.org";
+    var frame = document.getElementById("ldpi-bim-tracker");
+    if (!frame) return;
+    window.addEventListener("message", function (event) {
+      if (event.origin !== TRACKER_ORIGIN || event.source !== frame.contentWindow) return;
+      var data = event.data;
+      if (!data || data.type !== "ldpi-bim-tracker:height") return;
+      var height = Number(data.height);
+      if (!isFinite(height) || height < 200 || height > 40000) return;
+      frame.style.height = Math.ceil(height) + "px";
+    });
+  })();
+</script>

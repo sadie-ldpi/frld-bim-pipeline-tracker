@@ -1,109 +1,96 @@
+const code = "rounded bg-cream px-1";
+
 export function Methodology() {
   return (
-    <section aria-label="Methodology and about" className="rounded-lg border border-slate-200 bg-white p-5 shadow-sm">
-      <h2 className="text-lg font-semibold text-slate-900">Methodology &amp; about</h2>
+    <section aria-label="Methodology and about" className="rounded-md border border-rule bg-white p-5">
+      <h2 className="font-serif text-2xl font-bold text-ink">Methodology &amp; about</h2>
 
-      <div className="mt-4 space-y-4 text-sm leading-relaxed text-slate-700">
+      <div className="mt-4 space-y-4 text-sm leading-relaxed text-body">
         <div>
-          <h3 className="font-semibold text-slate-800">Source document</h3>
+          <h3 className="font-semibold text-teal">Source document</h3>
           <p>
-            FRLD/B.9/7, "Report on the status of the pipeline for the Barbados Implementation Modalities"
-            (document date 2026-07-05). Pipeline status as at 29 June 2026. The report identifies 198 funding
-            requests received in total, of which 176 form the formal BIM pipeline (Annex I) and 22 are
-            non-compliant or pending requests (Annex II), tracked separately from the formal pipeline.
+            FRLD/B.10/10, "Report on the status of BIM funding requests" (30 November 2026), prepared for the tenth
+            meeting of the FRLD Board. Of the 198 funding requests received under the Barbados Implementation
+            Modalities, 181 are on the list of BIM funding requests (Annex II) and 17 are pending entry to the list
+            (Annex III). Of the 181, 145 have passed the completeness check and screening against eligible
+            activities and form the BIM pipeline; countries have been asked to update the other 36.
           </p>
         </div>
 
         <div>
-          <h3 className="font-semibold text-slate-800">Extraction and cleaning process</h3>
+          <h3 className="font-semibold text-teal">Extraction and checks</h3>
           <p>
-            Data was extracted from the Annex I and Annex II tables of FRLD/B.9/7 and validated against the
-            report's own summary statistics (total requests, budget totals, regional and modality counts,
-            duration ranges). All cross-checks against the report passed: row count (176), project number
-            range (1–176), total requested budget (~USD 2.797bn vs. reported ~USD 2.8bn), average request size,
-            budget and duration ranges, access modality counts, and region counts all match the source document.
+            The tables were extracted from the PDF, reviewed by hand, and checked against the report's own figures.
+            All checks match: 181 requests, total requested budget of about USD 2.9bn, average request size of about
+            USD 16m, budget range of USD 5m–20m, average duration of 4.1 years, 119 countries, region counts and
+            budgets, access modality counts, SIDS/LDC counts, and the number of requests in the pipeline. The full
+            list of checks is in the validation report (downloadable below).
           </p>
         </div>
 
         <div>
-          <h3 className="font-semibold text-slate-800">Official source fields vs. derived fields</h3>
+          <h3 className="font-semibold text-teal">Official fields vs. derived fields</h3>
           <p>
-            Fields such as <code className="rounded bg-slate-100 px-1">project_no</code>,{" "}
-            <code className="rounded bg-slate-100 px-1">title</code>,{" "}
-            <code className="rounded bg-slate-100 px-1">country_raw</code>,{" "}
-            <code className="rounded bg-slate-100 px-1">access_modality</code>,{" "}
-            <code className="rounded bg-slate-100 px-1">project_budget_usd</code>,{" "}
-            <code className="rounded bg-slate-100 px-1">implementation_time_frame_years</code>, and{" "}
-            <code className="rounded bg-slate-100 px-1">stage_of_review</code> are taken directly from the
-            Annex I table. Fields such as region, SIDS/LDC group, entity type/scope, and stage display labels
-            are <strong>derived</strong> classifications built for this dashboard and should be treated as
-            analytical, not official FRLD categories. The full field-by-field breakdown is in the data
-            dictionary (downloadable below).
+            Title, country, access modality, access entity/access ministry, access entity type, budget,
+            implementation time frame, region, SIDS/LDC classification and stage of review are all taken directly
+            from the report's table. Derived fields include normalized country names, durations in years and
+            months, short stage labels, and the <code className={code}>in_bim_pipeline</code> flag. The data
+            dictionary (downloadable below) marks every field as official or derived.
           </p>
         </div>
 
         <div>
-          <h3 className="font-semibold text-slate-800">Stage of review vs. the report's Figure 7</h3>
+          <h3 className="font-semibold text-teal">Implementation time frame</h3>
           <p>
-            The "funding requests by stage of review" chart uses the official, row-level{" "}
-            <code className="rounded bg-slate-100 px-1">stage_of_review</code> field from Annex I, which
-            assigns exactly one current stage per request and sums to the full pipeline of 176. The report's
-            narrative Figure 7 presents review-round counts (e.g. requests in a first vs. subsequent round of
-            conformity and technical review) that overlap with each other, so its bars sum to 181, not 176, and
-            its "conformity and technical review" figure (25) is higher than the Annex I row-level figure used
-            here (19). Both are accurate to their own definitions; this dashboard uses the row-level field
-            because it is mutually exclusive and reconciles to the full pipeline count.
+            Time frames are published as years and months (e.g. "3 years and 10 months"). They are shown here in
+            years, rounded to one decimal place (3.8). The published text is kept in{" "}
+            <code className={code}>implementation_time_frame_published</code>.
           </p>
         </div>
 
         <div>
-          <h3 className="font-semibold text-slate-800">SIDS / LDC caveats</h3>
+          <h3 className="font-semibold text-teal">Multi-country budget caveat</h3>
           <p>
-            FRLD/B.9/7 gives aggregate SIDS/LDC counts but not row-level country-group tags. The row-level
-            SIDS/LDC classifications shown here use current UN-system lists, applied independently of the
-            report. Multi-country requests with mixed country statuses are marked "Mixed/unclear." The "SIDS or
-            LDC (combined)" filter option and the "SIDS and/or LDC requests" headline card show the union of
-            requests touching at least one SIDS and/or LDC country (106 of 176, ~60% of requests and ~61% of
-            requested budget) — distinct from the narrower "Contains SIDS and LDC" category, which covers
-            requests where the listed countries include both an individual SIDS and an individual LDC.
+            Multi-country requests report one budget for the whole request. Per-country figures in the country-level
+            data split that budget equally across the listed countries for analysis only — this is{" "}
+            <strong>not</strong> an official country allocation.
           </p>
         </div>
 
         <div>
-          <h3 className="font-semibold text-slate-800">Multi-country budget caveat</h3>
-          <p>
-            For multi-country requests, the requested budget is reported as a single total for the whole
-            request. Any per-country equal-split figures shown (e.g. in country-level views) divide that total
-            evenly across listed countries for visualization purposes only — this is <strong>not</strong> an
-            official country-level allocation.
-          </p>
-        </div>
-
-        <div>
-          <h3 className="font-semibold text-slate-800">Access entity scope: inferred, not an official row-level field</h3>
-          <p>
-            The original document does not tag individual requests as National, Regional, International, or
-            MDB/RDB. This breakdown was inferred during data cleaning, not taken from an official source, so it
-            does not match the analysis in FRLD/B.9/7 and should not be treated as official.
-          </p>
-        </div>
-
-        <div>
-          <h3 className="font-semibold text-slate-800">Other known ambiguities</h3>
+          <h3 className="font-semibold text-teal">Possible errors and inconsistencies in the source</h3>
           <ul className="list-disc space-y-1 pl-5">
             <li>
-              The report states the pipeline covers 119 countries. After normalizing Tanzania / United
-              Republic of Tanzania into one canonical name, the clean country count used here is 118.
+              Belize (row 10) is classified as LDC. Belize is a SIDS and is not on the UN LDC list. It is shown as
+              published.
             </li>
-            <li>Region coding reproduces the FRLD region totals; Armenia is coded Asia-Pacific for this purpose.</li>
+            <li>
+              Georgia (row 59) has an implementation time frame of 8 months, below the 1.5–8 year range stated in the
+              report. It may mean 8 years. It is shown as published.
+            </li>
+            <li>
+              Seven modality A requests list their access ministry as "TBD" because the ministry has not yet been
+              named.
+            </li>
+            <li>
+              The report's Figure 5 shows 108 international and 16 regional access entities; the table and paragraph
+              14 show 110 and 20. This tracker uses the table.
+            </li>
+            <li>
+              The pending-entry table is headed Annex II in the PDF, but the report text calls it Annex III.
+            </li>
+            <li>
+              Some country names are normalized for counting and filtering (e.g. "Lao PDR" to "Lao People's
+              Democratic Republic", "Tanzania" to "United Republic of Tanzania").
+            </li>
           </ul>
         </div>
 
-        <div className="rounded-md border border-amber-200 bg-amber-50 p-3 text-amber-900">
+        <div className="rounded-md border border-rule border-l-4 border-l-orange bg-sand p-3 text-ink">
           <p>
             <strong>Disclaimer:</strong> This dashboard is independently produced and is not affiliated with,
             endorsed by, or maintained by the Fund for Responding to Loss and Damage. It uses publicly released
-            information from FRLD/B.9/7. Any errors in extraction, cleaning, or classification are our own.
+            information from FRLD/B.10/10. Any errors in extraction, cleaning, or classification are our own.
           </p>
         </div>
       </div>
