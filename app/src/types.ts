@@ -120,6 +120,7 @@ export interface Filters {
   sids_ldc_group: string | null;
   access_entity_type: string | null;
   is_multi_country: string | null; // "true" | "false" | null
+  country: string | null; // requests that include this country (set by the map or the country filter)
 }
 
 // Sentinel value for the SIDS/LDC filter meaning "classified as SIDS, LDC, or both".
@@ -133,4 +134,5 @@ export const EMPTY_FILTERS: Filters = {
   sids_ldc_group: null,
   access_entity_type: null,
   is_multi_country: null,
+  country: null,
 };

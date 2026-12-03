@@ -13,10 +13,14 @@ const FILTER_FIELDS: { key: keyof Filters; label: string }[] = [
   { key: "region", label: "Region" },
   { key: "sids_ldc_group", label: "SIDS / LDC classification" },
   { key: "access_entity_type", label: "Access entity type" },
+  { key: "country", label: "Country" },
 ];
 
 // Stage options follow the review sequence rather than alphabetical order.
 function optionsFor(projects: Project[], key: keyof Filters): string[] {
+  if (key === "country") {
+    return Array.from(new Set(projects.flatMap((p) => p.countries.split("|")))).sort((a, b) => a.localeCompare(b));
+  }
   if (key === "stage_short") {
     const order = new Map(projects.map((p) => [p.stage_short, p.stage_order]));
     return Array.from(order.keys()).sort((a, b) => (order.get(a) ?? 0) - (order.get(b) ?? 0));

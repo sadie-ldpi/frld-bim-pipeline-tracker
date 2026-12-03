@@ -1,74 +1,61 @@
-import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import type { Project } from "../../types";
-import { countBy, sumBy } from "../../lib/aggregate";
-import { AXIS_STYLE, BUDGET_COLOR, COUNT_COLOR, GRID_COLOR, TOOLTIP_PROPS } from "./colors";
-import { ChartCard } from "./ChartCard";
-import { formatNumber, formatUsd, formatUsdFull } from "../../lib/format";
+import { HouseBarChart, HouseCard } from "./HouseChart";
+
+const ORDER = ["Modality A", "Modality B", "Modality C"];
 
 function shortModalityLabel(label: string): string {
   const match = label.match(/^Modality [A-C]/);
   return match ? match[0] : label;
 }
 
-function ModalityLegend({ projects }: { projects: Project[] }) {
-  const labels = new Map<string, string>();
+function aggregate(projects: Project[], valueFn: (p: Project) => number) {
+  const values = new Map<string, number>();
+  const descriptions = new Map<string, string>();
   for (const p of projects) {
-    labels.set(shortModalityLabel(p.access_modality_label), p.access_modality_label);
+    const key = shortModalityLabel(p.access_modality_label);
+    values.set(key, (values.get(key) ?? 0) + valueFn(p));
+    descriptions.set(key, p.access_modality_label.replace(/^Modality [A-C] – /, ""));
   }
-  const ordered = ["Modality A", "Modality B", "Modality C"].filter((k) => labels.has(k));
+  const keys = [...ORDER.filter((k) => values.has(k)), ...[...values.keys()].filter((k) => !ORDER.includes(k))];
+  return { data: keys.map((name) => ({ name, value: values.get(name)! })), descriptions };
+}
 
+function ModalityNote({ descriptions }: { descriptions: Map<string, string> }) {
   return (
-    <dl className="mt-3 space-y-1 border-t border-rule/70 pt-2 text-xs text-muted">
-      {ordered.map((key) => (
-        <div key={key} className="flex gap-1">
-          <dt className="shrink-0 font-medium text-body">{key}:</dt>
-          <dd>{labels.get(key)?.replace(/^Modality [A-C] – /, "")}</dd>
-        </div>
-      ))}
-    </dl>
+    <div className="space-y-0.5">
+      {[...descriptions.keys()]
+        .sort()
+        .map((key) => (
+          <p key={key}>
+            <span className="font-semibold text-body">{key}:</span> {descriptions.get(key)}
+          </p>
+        ))}
+    </div>
   );
 }
 
 export function ModalityCountChart({ projects }: { projects: Project[] }) {
-  const data = countBy(projects, (p) => shortModalityLabel(p.access_modality_label));
-
+  const { data, descriptions } = aggregate(projects, () => 1);
   return (
-    <ChartCard
+    <HouseCard
       title="Funding requests by access modality"
-      description="Count of requests per modality (A/B/C)"
-      footer={<ModalityLegend projects={projects} />}
+      subtitle="Count of requests per modality"
+      note={<ModalityNote descriptions={descriptions} />}
     >
-      <ResponsiveContainer width="100%" height="100%">
-        <BarChart data={data} margin={{ top: 8, right: 16, left: 0, bottom: 8 }}>
-          <CartesianGrid strokeDasharray="3 3" stroke={GRID_COLOR} />
-          <XAxis dataKey="name" tick={AXIS_STYLE} />
-          <YAxis tick={AXIS_STYLE} allowDecimals={false} />
-          <Tooltip {...TOOLTIP_PROPS} formatter={(v) => formatNumber(Number(v))} />
-          <Bar dataKey="value" maxBarSize={56} fill={COUNT_COLOR} radius={[4, 4, 0, 0]} name="Requests" />
-        </BarChart>
-      </ResponsiveContainer>
-    </ChartCard>
+      <HouseBarChart data={data} measure="count" />
+    </HouseCard>
   );
 }
 
 export function ModalityBudgetChart({ projects }: { projects: Project[] }) {
-  const data = sumBy(
-    projects,
-    (p) => shortModalityLabel(p.access_modality_label),
-    (p) => p.project_budget_usd,
-  );
-
+  const { data, descriptions } = aggregate(projects, (p) => p.project_budget_usd);
   return (
-    <ChartCard title="Requested budget by access modality" description="Total requested budget (USD) per modality">
-      <ResponsiveContainer width="100%" height="100%">
-        <BarChart data={data} margin={{ top: 8, right: 16, left: 0, bottom: 8 }}>
-          <CartesianGrid strokeDasharray="3 3" stroke={GRID_COLOR} />
-          <XAxis dataKey="name" tick={AXIS_STYLE} />
-          <YAxis tick={AXIS_STYLE} tickFormatter={(v: number) => formatUsd(v)} />
-          <Tooltip {...TOOLTIP_PROPS} formatter={(v) => formatUsdFull(Number(v))} />
-          <Bar dataKey="value" maxBarSize={56} fill={BUDGET_COLOR} radius={[4, 4, 0, 0]} name="Requested budget" />
-        </BarChart>
-      </ResponsiveContainer>
-    </ChartCard>
+    <HouseCard
+      title="Requested budget by access modality"
+      subtitle="Total requested budget (USD) per modality"
+      note={<ModalityNote descriptions={descriptions} />}
+    >
+      <HouseBarChart data={data} measure="budget" />
+    </HouseCard>
   );
 }
