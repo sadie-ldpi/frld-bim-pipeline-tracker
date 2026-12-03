@@ -69,9 +69,14 @@ The tracker can be shown inside an iframe on ldpolicy.org. The ready-to-paste Wo
   (`{ type: "ldpi-bim-tracker:height", height }`). The snippet's script accepts it only from
   `https://bim-tracker.ldpolicy.org` and only sets the iframe's height. If WordPress strips the
   script, the iframe keeps a fixed height and scrolls inside itself.
-- **Who can embed it:** `netlify.toml` sends `Content-Security-Policy: frame-ancestors 'self'
-  https://ldpolicy.org https://www.ldpolicy.org`, so browsers refuse to show the tracker in an
-  iframe on any other site. Add a domain there if the tracker should appear somewhere else.
+- **Who can embed it:** `netlify.toml` sends a `Content-Security-Policy: frame-ancestors` header
+  listing the allowed sites: ldpolicy.org and the partner site lossanddamagefundtracker.org
+  (both with and without `www`). Browsers refuse to show the tracker in an iframe on any other
+  site. The rule matches whole domains, not pages, so any page on an allowed domain can embed it.
+  To add a partner, append its `https://` domain to that header and deploy.
+- **Partners** use the same snippet (`../embed/wordpress-snippet.html`), pasted into any HTML embed
+  block on their site; it works outside WordPress too. If the partner's site sends its own
+  Content-Security-Policy, it must allow `frame-src https://bim-tracker.ldpolicy.org`.
 - **Don't use viewport units (`vh`) for heights** in the app. Inside an iframe that is sized to fit
   its content, `vh` grows with the iframe and creates a resize loop. Use fixed pixel heights instead
   (the table uses `max-h-[640px]`).

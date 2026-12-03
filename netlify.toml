@@ -8,9 +8,14 @@
   to = "/index.html"
   status = 200
 
-# Only this site and ldpolicy.org may show the tracker in an iframe.
-# frame-ancestors applies to every page and file the site serves.
+# Sites allowed to show the tracker in an iframe:
+#   - this site itself ('self')
+#   - ldpolicy.org
+#   - lossanddamagefundtracker.org (partner; the tracker sits on /projects)
+# frame-ancestors matches whole sites (scheme + domain), not individual pages,
+# so any page on an allowed domain can embed the tracker.
+# To add a partner, append its https:// domain (with and without www) below.
 [[headers]]
   for = "/*"
   [headers.values]
-    Content-Security-Policy = "frame-ancestors 'self' https://ldpolicy.org https://www.ldpolicy.org"
+    Content-Security-Policy = "frame-ancestors 'self' https://ldpolicy.org https://www.ldpolicy.org https://lossanddamagefundtracker.org https://www.lossanddamagefundtracker.org"
