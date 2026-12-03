@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Header } from "./components/Header";
 import { SummaryCards } from "./components/SummaryCards";
 import { FilterBar } from "./components/FilterBar";
@@ -12,6 +12,7 @@ import { TopCountriesChart, TopEntitiesChart } from "./components/charts/EntityC
 import { DurationHistogram } from "./components/charts/DurationHistogram";
 import { SidsLdcBudgetChart, SidsLdcCountChart } from "./components/charts/SidsLdcCharts";
 import { AccessEntityTypeChart } from "./components/charts/AccessEntityTypeChart";
+import { CountryMap } from "./components/charts/CountryMap";
 import { useData } from "./hooks/useData";
 import { EMPTY_FILTERS, type Filters } from "./types";
 import { filterProjects } from "./lib/filterProjects";
@@ -33,6 +34,13 @@ function App() {
     () => countryLong.filter((r) => filteredProjectNos.has(r.project_no)),
     [countryLong, filteredProjectNos],
   );
+  // The map applies every filter except the country one, so other countries stay visible
+  // while the selected country is highlighted.
+  const mapCountryLong = useMemo(() => {
+    const nos = new Set(filterProjects(projects, { ...filters, country: null }).map((p) => p.project_no));
+    return countryLong.filter((r) => nos.has(r.project_no));
+  }, [projects, countryLong, filters]);
+  const selectCountry = useCallback((country: string | null) => setFilters((f) => ({ ...f, country })), []);
 
   if (loading) {
     return (
@@ -60,6 +68,7 @@ function App() {
         <FilterBar projects={projects} filters={filters} onChange={setFilters} />
 
         <section aria-label="Charts" className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+          <CountryMap countryLong={mapCountryLong} selected={filters.country} onSelect={selectCountry} />
           <StageChart projects={filteredProjects} />
           <ModalityCountChart projects={filteredProjects} />
           <ModalityBudgetChart projects={filteredProjects} />

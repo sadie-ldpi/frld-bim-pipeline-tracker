@@ -13,6 +13,7 @@ export function filterProjects(projects: Project[], filters: Filters): Project[]
       const want = filters.is_multi_country === "true";
       if (p.is_multi_country !== want) return false;
     }
+    if (filters.country && !p.countries.split("|").includes(filters.country)) return false;
     return true;
   });
 }

@@ -1,10 +1,6 @@
-// LDPI chart colours (from the ldpolicy.org palette). Every chart shows a single series, so colour
-// encodes the measure: counts of requests in teal, requested budget (USD) in orange.
-export const COUNT_COLOR = "#28666e";
-export const BUDGET_COLOR = "#d2600f";
-
-export const GRID_COLOR = "#ead9b5";
-export const AXIS_STYLE = { fontSize: 12, fill: "#4a5d5f" };
+// LDPI chart colours (from the ldpolicy.org palette). Every bar chart shows a single series in
+// LDPI orange, whether it counts requests or sums requested budget.
+export const BAR_COLOR = "#d2600f";
 
 export const TOOLTIP_PROPS = {
   contentStyle: {
