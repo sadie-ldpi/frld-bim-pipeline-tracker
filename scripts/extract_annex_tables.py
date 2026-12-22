@@ -10,10 +10,10 @@ Review (and correct, if needed) those CSVs before running build_tracker_data.py.
 
 Requires pdfplumber (pip install pdfplumber).
 
-Example (FRLD/B.10/10):
+Example (FRLD/B.10/10/Rev.1):
   python3 scripts/extract_annex_tables.py \
-      "Data/FRLD_B.10_10_Report on the status of BIM funding requests.pdf" \
-      --requests-pages 13-46 --pending-pages 47-48 --out-dir Data/source --prefix b10_10
+      "Data/FRLD_B.10_10_Rev.1_Report on the status of BIM funding requests.pdf" \
+      --requests-pages 13-44 --pending-pages 45-46 --out-dir Data/source --prefix b10_10_rev1
 """
 
 import argparse

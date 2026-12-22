@@ -1,7 +1,6 @@
 import umbrella from "../assets/ldpi-umbrella.svg";
 
-const SOURCE_URL =
-  "https://www.frld.org/sites/default/files/FRLD_B.10_10_Report%20on%20the%20status%20of%20BIM%20funding%20requests.pdf";
+const SOURCE_URL = "https://www.frld.org/tenthmeeting";
 const TRACKER_URL = "https://bim-tracker.ldpolicy.org/";
 
 // Embed mode: the host page supplies the title, so show only the status date and links.
@@ -9,7 +8,7 @@ function CompactHeader() {
   return (
     <header className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-4 gap-y-2 px-1 pt-2">
       <span className="inline-block rounded-full bg-peach px-3 py-1 text-xs font-semibold text-ink">
-        Status as at 30 November 2026
+        Status as of 18 Dec 2026
       </span>
       <a
         href={SOURCE_URL}
@@ -17,7 +16,7 @@ function CompactHeader() {
         rel="noopener noreferrer"
         className="text-sm font-semibold text-rust underline underline-offset-4 hover:text-ink"
       >
-        Source: FRLD/B.10/10 (PDF)
+        View source documents
       </a>
       <a
         href={TRACKER_URL}
@@ -57,11 +56,11 @@ export function Header({ compact = false }: { compact?: boolean }) {
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-cream sm:text-lg">
             An independent dashboard of funding requests submitted under the Barbados Implementation
-            Modalities, based on FRLD/B.10/10.
+            Modalities, based on FRLD/B.10/10/Rev.1.
           </p>
           <p className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2">
             <span className="inline-block rounded-full bg-peach px-3 py-1 text-xs font-semibold text-ink">
-              Status as at 30 November 2026
+              Status as of 18 Dec 2026
             </span>
             <a
               href={SOURCE_URL}
@@ -69,7 +68,7 @@ export function Header({ compact = false }: { compact?: boolean }) {
               rel="noopener noreferrer"
               className="text-sm font-semibold text-cream underline underline-offset-4 hover:text-white hover:decoration-orange"
             >
-              View source document (FRLD/B.10/10, PDF)
+              View source documents
             </a>
           </p>
         </div>

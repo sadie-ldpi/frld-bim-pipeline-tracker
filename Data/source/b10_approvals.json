@@ -1,0 +1,18 @@
+{
+  "_about": "Funding requests approved by the FRLD Board, laid over the status report by row number (project_no). The build script checks country, access entity, budget and time frame against the report's table before applying an approval. FRLD/B.10/11 lists the requests submitted for approval; the approval itself was reported after the meeting. Replace approval_basis with the decision reference once the B.10 decisions are published.",
+  "meeting": "B.10",
+  "approval_date": "2026-12-17",
+  "source_document": "FRLD/B.10/11",
+  "source_document_title": "Overview of funding requests for Board consideration",
+  "source_document_date": "2026-12-11",
+  "approval_basis": "Approval at B.10 (Manila) as reported on 17 December 2026",
+  "reported_total_budget_approx_usd": 83600000,
+  "reported_total_oversight_fees_approx_usd": 6500000,
+  "approvals": [
+    {"id": "FR-01", "project_no": 78, "country": "Jamaica", "access_entity": "Jamaica Social Investment Fund (JSIF)", "budget_usd": 20000000, "oversight_fees_usd": 1600000, "time_frame": "3 years and 11 months", "beneficiaries": "300,000"},
+    {"id": "FR-02", "project_no": 3, "country": "Armenia", "access_entity": "Environmental Project Implementation Unit (EPIU), State Agency of the Ministry of Environment", "budget_usd": 6360000, "oversight_fees_usd": 508800, "time_frame": "4 years", "beneficiaries": "8,400, including 5,425 direct"},
+    {"id": "FR-03", "project_no": 38, "country": "Côte d'Ivoire", "access_entity": "The Interprofessional Fund for Agricultural Research (FIRCA)", "budget_usd": 18961925, "oversight_fees_usd": 1516954, "time_frame": "4 years", "beneficiaries": "51,000 direct and 79,000 indirect"},
+    {"id": "FR-04", "project_no": 177, "country": "Vanuatu", "access_entity": "Ministry of Finance and Economic Management", "budget_usd": 18233000, "oversight_fees_usd": 1459000, "time_frame": "4 years", "beneficiaries": "8,824 direct"},
+    {"id": "FR-05", "project_no": 148, "country": "Somalia", "access_entity": "ACTED (ACTED)", "budget_usd": 20000000, "oversight_fees_usd": 1400000, "time_frame": "2 years and 3 months", "beneficiaries": "35,650 direct and 75,000 indirect"}
+  ]
+}

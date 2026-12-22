@@ -10,7 +10,7 @@ import { BAR_COLOR, TOOLTIP_PROPS } from "./colors";
 import { formatNumber, formatUsd, formatUsdFull } from "../../lib/format";
 import { useNarrowScreen } from "../../hooks/useNarrowScreen";
 
-const SOURCE = "Source: FRLD/B.10/10 (status as at 30 November 2026). Analysis: LDPI.";
+const SOURCE = "Source: FRLD/B.10/10/Rev.1 (status as at 30 November 2026). Analysis: LDPI.";
 const LABEL_FILL = "#24383a";
 const SHARE_FILL = "#7a8a8b";
 const MAX_VERTICAL_BARS = 4;
@@ -26,12 +26,14 @@ export function HouseCard({
   title,
   subtitle,
   note,
+  source = SOURCE,
   wide = false,
   children,
 }: {
   title: string;
   subtitle: ReactNode;
   note?: ReactNode;
+  source?: string;
   wide?: boolean;
   children: ReactNode;
 }) {
@@ -42,7 +44,7 @@ export function HouseCard({
       <div className="mt-3">{children}</div>
       <div className="mt-3 space-y-1 border-t border-rule/70 pt-2 text-[11px] leading-snug text-muted">
         {note && <div>{note}</div>}
-        <p>{SOURCE}</p>
+        <p>{source}</p>
       </div>
     </div>
   );

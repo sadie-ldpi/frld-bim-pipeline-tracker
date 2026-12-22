@@ -2,7 +2,7 @@ const FILES: { label: string; file: string; description: string }[] = [
   {
     label: "Project-level CSV",
     file: "frld_bim_pipeline_clean.csv",
-    description: "All 181 BIM funding requests, one row per request.",
+    description: "All 181 BIM funding requests, one row per request, including Board approvals.",
   },
   {
     label: "Country-level CSV",
@@ -22,7 +22,7 @@ const FILES: { label: string; file: string; description: string }[] = [
   {
     label: "Validation report",
     file: "frld_bim_pipeline_validation_report.md",
-    description: "Cross-checks against FRLD/B.10/10 and known caveats.",
+    description: "Cross-checks against FRLD/B.10/10/Rev.1 and B.10/11, and known caveats.",
   },
 ];
 

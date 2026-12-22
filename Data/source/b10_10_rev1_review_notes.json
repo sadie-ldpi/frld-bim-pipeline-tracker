@@ -1,0 +1,7 @@
+{
+  "_about": "Row-level notes added during review. Keyed by the report's row number (No.). Each entry adds a classification note and warning flags to that row; the published values are never changed.",
+  "12": {
+    "note": "Closing parenthesis missing from the title in the source.",
+    "flags": []
+  }
+}

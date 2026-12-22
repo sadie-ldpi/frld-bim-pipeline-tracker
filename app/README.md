@@ -1,11 +1,11 @@
 # FRLD BIM Pipeline Tracker
 
 An independent, static dashboard of funding requests submitted under the Barbados Implementation
-Modalities (BIM), based on FRLD/B.10/10, "Report on the status of BIM funding requests"
+Modalities (BIM), based on FRLD/B.10/10/Rev.1, "Report on the status of funding requests under the Barbados Implementation Modalities"
 (status as at 30 November 2026).
 
 This dashboard is independently produced and is not affiliated with, endorsed by, or maintained by
-the Fund for Responding to Loss and Damage. It uses publicly released information from FRLD/B.10/10.
+the Fund for Responding to Loss and Damage. It uses publicly released information from FRLD/B.10/10/Rev.1.
 Any errors in extraction, cleaning, or classification are our own.
 
 ## Stack
@@ -37,12 +37,12 @@ The data is built in two steps by the scripts in `../scripts/`. Run them from th
 
    ```bash
    python3 scripts/extract_annex_tables.py "Data/<report>.pdf" \
-       --requests-pages 13-46 --pending-pages 47-48 --out-dir Data/source --prefix b10_10
+       --requests-pages 13-44 --pending-pages 45-46 --out-dir Data/source --prefix b10_10_rev1
    ```
 
    Review the two CSVs it writes in `Data/source/` against the PDF and correct them by hand if needed.
 
-2. **Build the tracker data** (standard library only). Copy `Data/source/b10_10_report.json` for the new
+2. **Build the tracker data** (standard library only). Copy `Data/source/b10_10_rev1_report.json` for the new
    report, update the document details and the figures the report states, add any row notes to
    `<prefix>_review_notes.json`, then run:
 

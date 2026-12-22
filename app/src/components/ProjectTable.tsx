@@ -18,14 +18,15 @@ const SORT_OPTIONS: { key: SortKey; label: string }[] = [
 
 export function ProjectTable({ projects }: Props) {
   const [search, setSearch] = useState("");
+  const [approvedOnly, setApprovedOnly] = useState(false);
   const [sortKey, setSortKey] = useState<SortKey>("project_no");
   const [sortDir, setSortDir] = useState<SortDir>("asc");
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
-    let rows = projects;
+    let rows = approvedOnly ? projects.filter((p) => p.board_approved) : projects;
     if (q) {
-      rows = projects.filter(
+      rows = rows.filter(
         (p) =>
           p.title.toLowerCase().includes(q) ||
           p.countries.toLowerCase().includes(q) ||
@@ -39,7 +40,7 @@ export function ProjectTable({ projects }: Props) {
       return sortDir === "asc" ? cmp : -cmp;
     });
     return sorted;
-  }, [projects, search, sortKey, sortDir]);
+  }, [projects, search, approvedOnly, sortKey, sortDir]);
 
   function toggleSort(key: SortKey) {
     if (key === sortKey) {
@@ -79,6 +80,17 @@ export function ProjectTable({ projects }: Props) {
                 {sortKey === opt.key && (sortDir === "asc" ? " ↑" : " ↓")}
               </button>
             ))}
+            <button
+              type="button"
+              aria-pressed={approvedOnly}
+              onClick={() => setApprovedOnly((v) => !v)}
+              className={`rounded-md border px-2 py-1 sm:ml-2 ${
+                approvedOnly ? "border-ink bg-ink font-semibold text-cream" : "border-rule text-body hover:bg-sand"
+              }`}
+            >
+              Approved Requests
+              {approvedOnly && " ×"}
+            </button>
           </div>
         </div>
         <a
@@ -128,7 +140,7 @@ export function ProjectTable({ projects }: Props) {
           </tbody>
         </table>
         {filtered.length === 0 && (
-          <p className="py-6 text-center text-sm text-muted">No funding requests match your search.</p>
+          <p className="py-6 text-center text-sm text-muted">No funding requests match your search or filters.</p>
         )}
       </div>
     </section>
