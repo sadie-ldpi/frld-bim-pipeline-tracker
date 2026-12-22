@@ -1,11 +1,11 @@
 {
  "source": {
-  "document": "FRLD/B.10/10",
-  "source_document_title": "Report on the status of BIM funding requests",
-  "source_document_date": "2026-11-30",
+  "document": "FRLD/B.10/10/Rev.1",
+  "source_document_title": "Report on the status of funding requests under the Barbados Implementation Modalities",
+  "source_document_date": "2026-12-09",
   "status_date": "2026-11-30",
-  "source_pdf_url": "https://www.frld.org/sites/default/files/FRLD_B.10_10_Report%20on%20the%20status%20of%20BIM%20funding%20requests.pdf",
-  "derived_fields_date": "2026-12-02"
+  "source_pdf_url": "https://www.frld.org/sites/default/files/FRLD_B.10_10_Rev.1_Report%20on%20the%20status%20of%20BIM%20funding%20requests.pdf",
+  "derived_fields_date": "2026-12-22"
  },
  "source_report_metrics": {
   "funding_requests_received": 198,
@@ -42,9 +42,9 @@
    "C": 149
   },
   "sids_ldc_counts": {
-   "Neither": 71,
-   "LDC": 65,
-   "SIDS": 34,
+   "Neither": 72,
+   "LDC": 63,
+   "SIDS": 35,
    "SIDS/LDC": 11
   },
   "access_entity_type_counts_text_para_14": {
@@ -70,9 +70,9 @@
   "average_requested_budget_usd": 16032191.57,
   "minimum_requested_budget_usd": 5000000,
   "maximum_requested_budget_usd": 20000000,
-  "average_implementation_time_frame_years": 4.0548,
-  "minimum_implementation_time_frame_years": 0.67,
-  "maximum_implementation_time_frame_years": 6.0,
+  "average_implementation_time_frame_years": 4.0953,
+  "minimum_implementation_time_frame_years": 1.5,
+  "maximum_implementation_time_frame_years": 8.0,
   "unique_countries_count": 119,
   "country_project_rows": 210,
   "stage_counts": {
@@ -107,22 +107,31 @@
    "Regional": 20
   },
   "sids_ldc_classification_counts": {
-   "Neither": 71,
-   "SIDS": 34,
-   "LDC": 65,
+   "Neither": 72,
+   "SIDS": 35,
+   "LDC": 63,
    "SIDS/LDC": 11
   },
   "budget_by_sids_ldc_classification_usd": {
-   "Neither": 1118202361,
-   "SIDS": 519687433,
-   "LDC": 1084852547,
+   "Neither": 1134702361,
+   "SIDS": 532837433,
+   "LDC": 1055202547,
    "SIDS/LDC": 179084333
   }
  },
+ "board_approvals": {
+  "meeting": "B.10",
+  "approval_date": "2026-12-17",
+  "source_document": "FRLD/B.10/11",
+  "source_document_title": "Overview of funding requests for Board consideration",
+  "source_document_date": "2026-12-11",
+  "approval_basis": "Approval at B.10 (Manila) as reported on 17 December 2026",
+  "approved_count": 5,
+  "approved_budget_usd": 83554925
+ },
  "known_ambiguities": [
-  "The pending-entry table is headed 'Annex II' on pp. 47-48 of the PDF, but paragraph 5 of the report calls it Annex III. This tracker follows paragraph 5.",
   "Figure 5 of the report shows 108 international and 16 regional access entities; paragraph 14 and the row-level table show 110 and 20. This tracker uses the row-level table.",
   "The report's SIDS/LDC budget figures (Figure 2b) split multi-country budgets equally across countries. This tracker assigns each request's full budget to its row-level SIDS/LDC classification, so budget totals by group differ slightly from Figure 2b.",
-  "Duration range in the table is 0.67–6.00 years; the report states 1.5–8.0. Rows outside the stated range: 59 (Georgia, 8 months)."
+  "FRLD/B.10/10/Rev.1 (9 December 2026) replaces FRLD/B.10/10 (30 November 2026). It changes four requests: no. 10 Belize (LDC to SIDS), no. 59 Georgia (8 months to 8 years), no. 85 Lao PDR (LDC to Neither) and no. 150 Somalia (access ministry now TBD)."
  ]
 }

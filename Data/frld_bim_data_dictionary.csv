@@ -20,9 +20,15 @@ implementation_time_frame_published,Implementation time frame as published (e.g.
 implementation_time_frame_years,"Implementation time frame in years, rounded to one decimal place.",Derived
 implementation_time_frame_months,Implementation time frame in months.,Derived
 stage_of_review,Stage of review as published.,Official
-stage_short,Short display label for the stage.,Derived
+stage_short,Short display label for the stage; 'Approved by the Board' where the Board has approved the request since the report.,Derived
 stage_order,"Order of the stage in the review sequence, for sorting.",Derived
 in_bim_pipeline,True if the request has passed the completeness check and eligibility screening (report para. 16).,Derived
+board_approved,True if the FRLD Board has approved the request.,Derived
+board_approval_meeting,Board meeting at which the request was approved.,Derived
+board_approval_date,Date the approval was reported.,Derived
+board_document_id,Request ID in the Board's overview document (e.g. FR-01).,Official
+oversight_fees_usd,"Oversight fees in USD, on top of the project budget. Approved requests only.",Official
+estimated_beneficiaries,"Estimated target number of beneficiaries, from the Board's overview document. Approved requests only.",Official
 source_document,Source document and annex.,Metadata
 source_document_title,Source document title.,Metadata
 source_document_date,Source document date.,Metadata

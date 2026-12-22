@@ -9,11 +9,23 @@ export function Methodology() {
         <div>
           <h3 className="font-semibold text-teal">Source document</h3>
           <p>
-            FRLD/B.10/10, "Report on the status of BIM funding requests" (30 November 2026), prepared for the tenth
+            FRLD/B.10/10/Rev.1, "Report on the status of funding requests under the Barbados Implementation Modalities" (9 December 2026), prepared for the tenth
             meeting of the FRLD Board. Of the 198 funding requests received under the Barbados Implementation
             Modalities, 181 are on the list of BIM funding requests (Annex II) and 17 are pending entry to the list
             (Annex III). Of the 181, 145 have passed the completeness check and screening against eligible
-            activities and form the BIM pipeline; countries have been asked to update the other 36.
+            activities and form the BIM pipeline; countries have been asked to update the other 36. Statuses are as at
+            30 November 2026. This revised report replaces FRLD/B.10/10, which the tracker used previously.
+          </p>
+        </div>
+
+        <div>
+          <h3 className="font-semibold text-teal">Board approvals</h3>
+          <p>
+            The Board approved its first five funding requests at its tenth meeting (B.10) in Manila on 17 December
+            2026. Their details are from FRLD/B.10/11, "Overview of funding requests for Board consideration" (11
+            December 2026), and match the entries in FRLD/B.10/10/Rev.1. The five requests are shown as "Approved by the
+            Board" and still count towards the totals for all requests. The stages of all other requests are as at 30
+            November 2026. Approval does not mean that funds have been paid out.
           </p>
         </div>
 
@@ -61,7 +73,7 @@ export function Methodology() {
           <p>
             <strong>Disclaimer:</strong> This dashboard is independently produced and is not affiliated with,
             endorsed by, or maintained by the Fund for Responding to Loss and Damage. It uses publicly released
-            information from FRLD/B.10/10. Any errors in extraction, cleaning, or classification are our own.
+            information from FRLD/B.10/10/Rev.1 and FRLD/B.10/11. Any errors in extraction, cleaning, or classification are our own.
           </p>
         </div>
       </div>

@@ -26,6 +26,12 @@ export interface Project {
   stage_short: string;
   stage_order: number;
   in_bim_pipeline: boolean;
+  board_approved: boolean;
+  board_approval_meeting: string;
+  board_approval_date: string;
+  board_document_id: string;
+  oversight_fees_usd: number | null;
+  estimated_beneficiaries: string;
   source_document: string;
   source_document_title: string;
   source_document_date: string;

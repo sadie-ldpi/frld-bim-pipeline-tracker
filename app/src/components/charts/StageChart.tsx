@@ -13,7 +13,12 @@ export function StageChart({ projects }: { projects: Project[] }) {
     .map(({ name, value }) => ({ name, value }));
 
   return (
-    <HouseCard title="Funding requests by stage of review" subtitle="Current stage of each request, in review order">
+    <HouseCard
+      title="Funding requests by stage of review"
+      subtitle="Current stage of each request, in review order"
+      note={<p>Requests approved by the Board on 17 December 2026 had previously met tier 1.</p>}
+      source="Source: FRLD/B.10/10/Rev.1 (status as at 30 November 2026) and FRLD/B.10/11 (Board approvals). Analysis: LDPI."
+    >
       <HouseBarChart data={data} measure="count" categoryWidth={210} />
     </HouseCard>
   );

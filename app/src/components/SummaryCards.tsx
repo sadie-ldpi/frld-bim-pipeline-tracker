@@ -10,7 +10,7 @@ function Card({ label, value, sub }: { label: string; value: string; sub?: strin
   return (
     <div className="rounded-md border border-rule border-l-4 border-l-orange bg-white p-4">
       <p className="text-xs font-semibold uppercase tracking-wide text-teal">{label}</p>
-      <p className="mt-1 font-serif text-3xl font-bold text-ink xl:text-2xl">{value}</p>
+      <p className="mt-1 font-serif text-3xl font-bold text-ink">{value}</p>
       {sub && <p className="mt-1 text-xs text-muted">{sub}</p>}
     </div>
   );
@@ -32,9 +32,17 @@ export function SummaryCards({ projects, summary }: Props) {
   const multiCountryCount = projects.filter((p) => p.is_multi_country).length;
   const sidsOrLdcCount = projects.filter((p) => p.is_sids_or_ldc).length;
 
+  const approved = projects.filter((p) => p.board_approved);
+  const approvedBudget = approved.reduce((acc, p) => acc + p.project_budget_usd, 0);
+
   return (
-    <section aria-label="Headline summary metrics" className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7">
+    <section aria-label="Headline summary metrics" className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
       <Card label="Funding requests" value={formatNumber(total)} sub="on the BIM funding request list" />
+      <Card
+        label="Approved by the Board"
+        value={formatUsd(approvedBudget)}
+        sub={`across ${formatNumber(approved.length)} approved request${approved.length === 1 ? "" : "s"}`}
+      />
       <Card label="Total requested budget" value={formatUsd(totalBudget)} />
       <Card label="Average request size" value={formatUsd(avgBudget)} />
       <Card label="Average duration" value={`${avgDuration.toFixed(1)} yrs`} />

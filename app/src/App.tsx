@@ -36,10 +36,11 @@ function App() {
   );
   // The map applies every filter except the country one, so other countries stay visible
   // while the selected country is highlighted.
+  const mapProjects = useMemo(() => filterProjects(projects, { ...filters, country: null }), [projects, filters]);
   const mapCountryLong = useMemo(() => {
-    const nos = new Set(filterProjects(projects, { ...filters, country: null }).map((p) => p.project_no));
+    const nos = new Set(mapProjects.map((p) => p.project_no));
     return countryLong.filter((r) => nos.has(r.project_no));
-  }, [projects, countryLong, filters]);
+  }, [mapProjects, countryLong]);
   const selectCountry = useCallback((country: string | null) => setFilters((f) => ({ ...f, country })), []);
 
   if (loading) {
@@ -68,7 +69,7 @@ function App() {
         <FilterBar projects={projects} filters={filters} onChange={setFilters} />
 
         <section aria-label="Charts" className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-          <CountryMap countryLong={mapCountryLong} selected={filters.country} onSelect={selectCountry} />
+          <CountryMap projects={mapProjects} countryLong={mapCountryLong} selected={filters.country} onSelect={selectCountry} />
           <StageChart projects={filteredProjects} />
           <ModalityCountChart projects={filteredProjects} />
           <ModalityBudgetChart projects={filteredProjects} />
@@ -89,7 +90,8 @@ function App() {
         <Downloads />
 
         <footer className="py-6 text-center text-xs text-muted">
-          Source: FRLD/B.10/10, "Report on the status of BIM funding requests" (30 November 2026).
+          Source: FRLD/B.10/10/Rev.1, "Report on the status of funding requests under the Barbados Implementation Modalities" (9 December 2026), and
+          FRLD/B.10/11 for Board approvals.
           Independent, unofficial dashboard.
         </footer>
       </main>

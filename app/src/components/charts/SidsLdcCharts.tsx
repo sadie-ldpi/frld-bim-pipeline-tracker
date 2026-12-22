@@ -21,8 +21,7 @@ export function SidsLdcCountChart({ projects }: { projects: Project[] }) {
       subtitle="Count of requests per classification, as published for each request"
       note={
         <p>
-          The classifications match the report's Figure 2 (71 neither, 34 SIDS, 65 LDC, 11 SIDS and LDC). Belize is
-          classified as LDC in the source, although it is a SIDS and not on the UN LDC list; it is shown as published.
+          The classifications match the report's Figure 2 (72 neither, 35 SIDS, 63 LDC, 11 SIDS and LDC).
         </p>
       }
     >
